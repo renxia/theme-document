@@ -2124,6 +2124,9 @@ html body .fixed {
   z-index: 1000;
   right: 0.5rem;
   bottom: 10vh;
+  /* 按钮尺寸与间距抽成变量，供搜索浮层的垂直对齐计算使用 */
+  --fixed-btn-height: 1.8rem;
+  --fixed-btn-gap: 1vh;
 }
 html body .fixed #theme-color {
   position: relative;
@@ -2229,26 +2232,26 @@ html body .fixed.open .fixed-extra {
   display: flex !important;
 }
 /* 搜索浮层：点「搜索」后在按钮左侧弹出，绝对定位不参与按钮列布局。
-   用 GET 表单，回车即提交，不依赖 JS */
+   用 GET 表单，回车即提交；没有提交按钮，回车就够了。
+   垂直位置与按钮列里的「搜索」按钮对齐：它上面只有「阅读进度」和「主题色」两个按钮 */
 html body .fixed .fixed-search {
   display: none !important;
   position: absolute;
   right: calc(100% + 0.4rem);
-  bottom: 0;
+  bottom: calc(2 * (var(--fixed-btn-height) + var(--fixed-btn-gap)));
   width: 13rem;
   max-width: calc(100vw - 4rem);
-  padding: 0.3rem;
+  padding: 0.25rem 0.3rem;
   border-radius: 3px;
   background-color: var(--theme-front-color);
   box-shadow: 0 12px 32px var(--theme-hover-shadow), 0 2px 6px var(--theme-hover-shadow);
 }
 html body .fixed.open-search .fixed-search {
-  display: flex !important;
-  gap: 0.2rem;
+  display: block !important;
 }
 html body .fixed .fixed-search input {
-  flex: 1;
-  min-width: 0;
+  display: block;
+  width: 100%;
   height: 1.6rem;
   padding: 0 0.4rem;
   box-sizing: border-box;
@@ -2262,15 +2265,6 @@ html body .fixed .fixed-search input {
 html body .fixed .fixed-search input:focus {
   border-color: var(--theme-color);
 }
-html body .fixed .fixed-search .fixed-search-submit {
-  flex: 0 0 auto;
-  height: 1.6rem;
-  width: auto;
-  margin-top: 0;
-  padding: 0 0.5rem;
-  font-size: 0.5rem;
-  border-radius: 3px;
-}
 /* 触屏没有 hover：主题色调色板展不开，隐藏这个失效入口。
    用 (hover: none) 而不是宽度断点，窄窗口的桌面浏览器仍然保留它 */
 @media (hover: none) {
@@ -2282,6 +2276,8 @@ html body .fixed .fixed-search .fixed-search-submit {
 @media (max-width: 767px) {
   html body .fixed {
     bottom: 6vh;
+    --fixed-btn-height: 1.6rem;
+    --fixed-btn-gap: 0.5vh;
   }
   html body .fixed button {
     height: 1.6rem;
