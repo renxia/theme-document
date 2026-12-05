@@ -201,10 +201,12 @@ $(function ($) {
                 }
             });
 
-            input.on('keypress', function (event) {
-                if (13 !== event.keyCode) {
+            input.on('keydown', function (event) {
+                if (13 !== event.which && 13 !== event.keyCode) {
                     return;
                 }
+
+                event.preventDefault();
 
                 var keyword = $.trim($(this).val());
 
