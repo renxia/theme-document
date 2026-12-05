@@ -542,6 +542,14 @@ const ADMIN = [
 						]
 					],
 					[
+						'id'       => 'document_enable_prism',
+						'title'    => '启用代码高亮（Prism.js）',
+						'callback' => 'nicen_theme_form_switch',
+						'args'     => [
+							'tip' => '关闭后不再加载主题的 Prism.js。若 Markdown 插件已自带 Prism（如 WP Githuber MD 的 support_prism），建议关闭本项，避免同一代码块被高亮两次'
+						]
+					],
+					[
 						'id'       => 'document_show_donate',
 						'title'    => '显示文章打赏按钮',
 						'callback' => 'nicen_theme_form_switch',
@@ -855,6 +863,7 @@ define( "CONFIG", [
 	'document_single_show_bread'     => 1,
 	'document_single_show_structrue' => 1,
 	'document_single_show_catalog'   => 0,
+	'document_enable_prism'          => 1,
 	'document_assiciate_type'        => 1,
 	/*
 	 * 页面设置

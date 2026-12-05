@@ -72,9 +72,17 @@ function nicen_theme_load_source() {
 	if ( is_single() ) {
 
 		wp_enqueue_script( 'viewerjs', $url . '/common/viewer/viewer.min.js', array(), filemtime( $root . '/common/viewer/viewer.min.js' ), false );
-		wp_enqueue_script( 'prism', $url . '/common/prism/prism.js', array(), filemtime( $root . '/common/prism/prism.js' ), false );
-		wp_enqueue_style( 'prism', $url . '/common/prism/prism.css', array(), filemtime( $root . '/common/prism/prism.css' ) );
-		wp_enqueue_style( 'prism-dark', $url . '/common/prism/prism.dark.css', array(), filemtime( $root . '/common/prism/prism.dark.css' ) );
+
+		/*
+		 * 代码高亮：可在 主题选项 → 文章设置 里关闭（例如 Markdown 插件已自带 Prism）
+		 * 未设置时按开启处理（老站升级后行为不变）
+		 * */
+		if ( '0' !== (string) nicen_theme_config( 'document_enable_prism', false ) ) {
+			wp_enqueue_script( 'prism', $url . '/common/prism/prism.js', array(), filemtime( $root . '/common/prism/prism.js' ), false );
+			wp_enqueue_style( 'prism', $url . '/common/prism/prism.css', array(), filemtime( $root . '/common/prism/prism.css' ) );
+			wp_enqueue_style( 'prism-dark', $url . '/common/prism/prism.dark.css', array(), filemtime( $root . '/common/prism/prism.dark.css' ) );
+		}
+
 		wp_enqueue_style( 'viewercss', $url . '/common/viewer/viewer.min.css', array(), filemtime( $root . '/common/viewer/viewer.min.css' ) );
 
 	}
@@ -222,9 +230,11 @@ add_action( 'wp_enqueue_scripts', 'nicen_theme_load_source' ); //加载前台资
  * 这里直接输出一段内联脚本，保证 view.js / monitor.js 总能拿到配置。
  */
 function nicen_theme_print_ajax_config() {
+	// 注意：不要在此下发 nonce。整页静态缓存会把内联脚本连同 nonce 一起冻结，
+	// 缓存文件被复用给登录用户时（uid / session token 不同）校验必然失败。
+	// 公开计数接口改用同源校验 + 频控，见 include/response/response.php。
 	$config = array(
-		'ajaxUrl'      => admin_url( 'admin-ajax.php' ),
-		'counterNonce' => wp_create_nonce( 'nicen_theme_counter' ),
+		'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 	);
 	echo '<script>window.nicenTheme=' . wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';</script>' . "\n";
 }

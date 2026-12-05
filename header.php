@@ -30,6 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<?php wp_head(); ?>
 </head>
 <body>
+<?php wp_body_open(); ?>
 <!--顶部导航栏-->
 <header class="main-header">
     <!--  顶部左侧标题 和 logo -->
