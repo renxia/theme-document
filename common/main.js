@@ -176,19 +176,15 @@ $(function ($) {
 
         /*
         * 右下角固定按钮：搜索
-        * 点开后在按钮左侧弹出浮动输入框，回车触发搜索；点空白处收起
+        * 点开后在按钮左侧弹出浮动表单，回车/点「搜索」提交（GET ?s=），点空白处收起
         * */
         (function () {
-            var box = $('.fixed .fixed-search');
-            var input = box.find('input');
+            var form = $('.fixed .fixed-search');
+            var input = form.find('input');
 
-            if (!box.length) {
+            if (!form.length) {
                 return;
             }
-
-            var close = function () {
-                $('.fixed').removeClass('open-search');
-            };
 
             $('.fixed .search-btn').click(function (event) {
                 event.stopPropagation();
@@ -201,25 +197,14 @@ $(function ($) {
                 }
             });
 
-            input.on('keydown', function (event) {
-                if (13 !== event.which && 13 !== event.keyCode) {
-                    return;
-                }
-
-                event.preventDefault();
-
-                var keyword = $.trim($(this).val());
-
-                if (!keyword) {
-                    return;
-                }
-
-                location.href = location.origin + '/?s=' + encodeURIComponent(keyword);
+            /* 空关键词不提交，避免跳到空的搜索结果页 */
+            form.on('submit', function () {
+                return '' !== $.trim(input.val());
             });
 
             $(document).click(function (event) {
                 if (!$(event.target).closest('.fixed .fixed-search, .fixed .search-btn').length) {
-                    close();
+                    $('.fixed').removeClass('open-search');
                 }
             });
         })();

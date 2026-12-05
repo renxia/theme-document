@@ -2228,13 +2228,14 @@ html body .fixed .fixed-extra {
 html body .fixed.open .fixed-extra {
   display: flex;
 }
-/* 搜索浮层：点「搜索」后在按钮左侧弹出，绝对定位不参与按钮列布局 */
+/* 搜索浮层：点「搜索」后在按钮左侧弹出，绝对定位不参与按钮列布局。
+   用 GET 表单，回车即提交，不依赖 JS */
 html body .fixed .fixed-search {
   display: none;
   position: absolute;
   right: calc(100% + 0.4rem);
   bottom: 0;
-  width: 12rem;
+  width: 13rem;
   max-width: calc(100vw - 4rem);
   padding: 0.3rem;
   border-radius: 3px;
@@ -2242,22 +2243,33 @@ html body .fixed .fixed-search {
   box-shadow: 0 12px 32px var(--theme-hover-shadow), 0 2px 6px var(--theme-hover-shadow);
 }
 html body .fixed.open-search .fixed-search {
-  display: block;
+  display: flex;
+  gap: 0.2rem;
 }
 html body .fixed .fixed-search input {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   height: 1.6rem;
   padding: 0 0.4rem;
   box-sizing: border-box;
-  border: 1px solid var(--theme-hover-border, var(--theme-hover-shadow));
+  border: 1px solid var(--theme-hover-shadow);
   border-radius: 3px;
   outline: none;
   font-size: 0.5rem;
-  color: var(--theme-font-color, inherit);
+  color: inherit;
   background-color: transparent;
 }
 html body .fixed .fixed-search input:focus {
   border-color: var(--theme-color);
+}
+html body .fixed .fixed-search .fixed-search-submit {
+  flex: 0 0 auto;
+  height: 1.6rem;
+  width: auto;
+  margin-top: 0;
+  padding: 0 0.5rem;
+  font-size: 0.5rem;
+  border-radius: 3px;
 }
 /* 触屏没有 hover：主题色调色板展不开，隐藏这个失效入口。
    用 (hover: none) 而不是宽度断点，窄窗口的桌面浏览器仍然保留它 */

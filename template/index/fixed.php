@@ -78,10 +78,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<?php
 	}
 	?>
-    <!--  搜索浮层：点「搜索」后在按钮左侧弹出，回车触发搜索  -->
-    <div class="fixed-search">
-        <input class="fixed-search-input" type="text" placeholder="输入关键词，回车搜索" aria-label="搜索站点"/>
-    </div>
+    <!--  搜索浮层：点「搜索」后在按钮左侧弹出；用 GET 表单，回车即提交（不依赖 JS）  -->
+    <form class="fixed-search" action="<?php echo esc_url( home_url( '/' ) ); ?>" method="get" role="search">
+        <input class="fixed-search-input" type="text" name="s" placeholder="输入关键词，回车搜索" aria-label="搜索站点"/>
+        <button class="fixed-search-submit" type="submit">搜索</button>
+    </form>
 
     <!--  阅读进度：显示百分比，点击跳到评论区  -->
     <button id="progress" data-text="跳到评论">0%</button>
