@@ -22,6 +22,70 @@ $(document).on('click', function (event) {
         $('.fixed').removeClass('open-search');
     }
 });
+/*
+ * 正文字号：三档循环。用 zoom 缩放 .main-article —— 正文的子元素普遍写死 rem 字号，
+ * 只改父级 font-size 不会生效。
+ * */
+(function () {
+    var scales = [1, 1.12, 1.25];
+    var labels = ['A', 'A+', 'A++'];
+    var key = 'td-article-font-size';
+    var idx = parseInt(localStorage.getItem(key) || '0', 10);
+
+    if (isNaN(idx) || idx < 0 || idx >= scales.length) {
+        idx = 0;
+    }
+
+    var apply = function () {
+        $('.main-article').css('zoom', scales[idx]);
+        $('.fixed .fontsize').text(labels[idx]);
+    };
+
+    $(document).on('click', '.fixed .fontsize', function () {
+        idx = (idx + 1) % scales.length;
+        localStorage.setItem(key, String(idx));
+        apply();
+    });
+
+    $(function () {
+        apply();
+
+        if (!$('.main-article').length) {
+            $('.fixed .fontsize').hide(); // 列表页没有正文，用不上
+        }
+    });
+})();
+
+/*
+ * 分享链接：移动端走系统分享，桌面复制到剪贴板并用按钮文字反馈
+ * （不依赖 toast —— 它要从 CDN 拉 sweetalert2，被墙时不显示）
+ * */
+$(document).on('click', '.fixed .share', function () {
+    var btn = $(this);
+    var url = location.href.split('#')[0];
+    var label = btn.text();
+
+    if (navigator.share) {
+        navigator.share({ title: document.title, url: url }).catch(function () {});
+        return;
+    }
+
+    var done = function () {
+        btn.text('已复制');
+        setTimeout(function () {
+            btn.text(label);
+        }, 1500);
+    };
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(done).catch(function () {
+            window.prompt('复制链接', url);
+        });
+        return;
+    }
+
+    window.prompt('复制链接', url);
+});
 
 $(function ($) {
 
@@ -120,76 +184,6 @@ $(function ($) {
                 $('html, body').animate({ scrollTop: Math.max(top, 0) }, 300);
             });
         })();
-
-        /*
-        * 右下角固定按钮：正文字号（三档循环，记住选择）
-        * 只改 .main-article 的字号，不动 html 的 font-size，避免整体布局缩放
-        * */
-        (function () {
-            var btn = $('.fixed .fontsize');
-
-            if (!btn.length) {
-                return;
-            }
-
-            if (!$('.main-article').length) {
-                btn.hide(); // 列表页没有正文，用不上
-                return;
-            }
-
-            var sizes = [1, 1.12, 1.25];
-            var labels = ['A', 'A+', 'A++'];
-            var idx = parseInt(localStorage.getItem('td-article-font-size') || '0', 10);
-
-            if (isNaN(idx) || idx < 0 || idx >= sizes.length) {
-                idx = 0;
-            }
-
-            var apply = function () {
-                $('.main-article').css('font-size', sizes[idx] + 'em');
-                btn.text(labels[idx]);
-            };
-
-            apply();
-
-            btn.click(function () {
-                idx = (idx + 1) % sizes.length;
-                localStorage.setItem('td-article-font-size', String(idx));
-                apply();
-            });
-        })();
-
-        /*
-        * 右下角固定按钮：分享链接
-        * 移动端走系统分享，桌面复制到剪贴板；按钮文字直接给出反馈，
-        * 不依赖 toast（toast 需要从 CDN 拉 sweetalert2，被墙时不显示）
-        * */
-        $('.fixed .share').click(function () {
-            var url = location.href.split('#')[0];
-            var btn = $(this);
-            var label = btn.text();
-
-            if (navigator.share) {
-                navigator.share({ title: document.title, url: url }).catch(function () {});
-                return;
-            }
-
-            var done = function () {
-                btn.text('已复制');
-                setTimeout(function () {
-                    btn.text(label);
-                }, 1500);
-            };
-
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(url).then(done).catch(function () {
-                    window.prompt('复制链接', url);
-                });
-                return;
-            }
-
-            window.prompt('复制链接', url);
-        });
 
         /*
         * 右下角固定按钮：搜索（点击展开浮层的逻辑在文件顶部的事件委托里）
