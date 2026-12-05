@@ -25,7 +25,8 @@ if ( ! defined( 'ABSPATH' ) ) {
     <button class="toCatalog" data-text="回到目录">目录</button>
 
     <!--  明暗切换：与顶部阅读模式按钮状态同步，移动端也能用  -->
-    <button class="night-mode" data-text="夜间模式"><i class="iconfont icon-yueliang"></i></button>
+    <!--  图标表示「当前状态」（白天=晴天，夜间=月亮），与 .read-mode 的约定一致  -->
+    <button class="night-mode" data-text="夜间模式"><i class="iconfont icon-baitian-qing"></i></button>
 
 	<?php
 	if ( nicen_theme_config( 'document_switch_theme', false ) ) {
