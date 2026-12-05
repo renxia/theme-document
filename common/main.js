@@ -144,20 +144,28 @@ $(function ($) {
 
         /*
         * 右下角固定按钮：分享链接
-        * 移动端走系统分享，桌面复制到剪贴板
+        * 移动端走系统分享，桌面复制到剪贴板；按钮文字直接给出反馈，
+        * 不依赖 toast（toast 需要从 CDN 拉 sweetalert2，被墙时不显示）
         * */
         $('.fixed .share').click(function () {
             var url = location.href.split('#')[0];
+            var btn = $(this);
+            var label = btn.text();
 
             if (navigator.share) {
                 navigator.share({ title: document.title, url: url }).catch(function () {});
                 return;
             }
 
+            var done = function () {
+                btn.text('已复制');
+                setTimeout(function () {
+                    btn.text(label);
+                }, 1500);
+            };
+
             if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(url).then(function () {
-                    window.toast && toast('链接已复制');
-                }).catch(function () {
+                navigator.clipboard.writeText(url).then(done).catch(function () {
                     window.prompt('复制链接', url);
                 });
                 return;
