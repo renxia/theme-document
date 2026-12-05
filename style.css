@@ -2211,7 +2211,7 @@ html body .fixed .toCatalog.show {
 }
 /* 「更多」与扩展操作：默认收起，点击后展开，避免按钮列过长遮挡正文 */
 html body .fixed .more-toggle {
-  display: flex;
+  display: flex !important;
 }
 html body .fixed .more-toggle .iconfont {
   transform: rotate(0);
@@ -2222,16 +2222,16 @@ html body .fixed.open .more-toggle .iconfont {
   transform: rotate(180deg);
 }
 html body .fixed .fixed-extra {
-  display: none;
+  display: none !important;
   flex-direction: column;
 }
 html body .fixed.open .fixed-extra {
-  display: flex;
+  display: flex !important;
 }
 /* 搜索浮层：点「搜索」后在按钮左侧弹出，绝对定位不参与按钮列布局。
    用 GET 表单，回车即提交，不依赖 JS */
 html body .fixed .fixed-search {
-  display: none;
+  display: none !important;
   position: absolute;
   right: calc(100% + 0.4rem);
   bottom: 0;
@@ -2243,7 +2243,7 @@ html body .fixed .fixed-search {
   box-shadow: 0 12px 32px var(--theme-hover-shadow), 0 2px 6px var(--theme-hover-shadow);
 }
 html body .fixed.open-search .fixed-search {
-  display: flex;
+  display: flex !important;
   gap: 0.2rem;
 }
 html body .fixed .fixed-search input {

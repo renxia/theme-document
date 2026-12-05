@@ -1,4 +1,28 @@
 /*初始化*/
+/*
+ * 右下角固定按钮组：用事件委托、放在最前面绑定。
+ * 这些按钮是页面上的次要入口，不应因为后面某段脚本报错而整体失效。
+ * */
+$(document).on('click', '.fixed .more-toggle', function (event) {
+    event.preventDefault();
+    $('.fixed').toggleClass('open');
+});
+$(document).on('click', '.fixed .search-btn', function (event) {
+    event.stopPropagation();
+    $('.fixed').toggleClass('open-search');
+
+    if ($('.fixed').hasClass('open-search')) {
+        setTimeout(function () {
+            $('.fixed .fixed-search input').trigger('focus');
+        }, 50);
+    }
+});
+$(document).on('click', function (event) {
+    if (!$(event.target).closest('.fixed .fixed-search, .fixed .search-btn').length) {
+        $('.fixed').removeClass('open-search');
+    }
+});
+
 $(function ($) {
 
     /*
@@ -98,13 +122,6 @@ $(function ($) {
         })();
 
         /*
-        * 右下角固定按钮：更多（展开字号/分享/搜索）
-        * */
-        $('.fixed .more-toggle').click(function () {
-            $('.fixed').toggleClass('open');
-        });
-
-        /*
         * 右下角固定按钮：正文字号（三档循环，记住选择）
         * 只改 .main-article 的字号，不动 html 的 font-size，避免整体布局缩放
         * */
@@ -175,37 +192,18 @@ $(function ($) {
         });
 
         /*
-        * 右下角固定按钮：搜索
-        * 点开后在按钮左侧弹出浮动表单，回车/点「搜索」提交（GET ?s=），点空白处收起
+        * 右下角固定按钮：搜索（点击展开浮层的逻辑在文件顶部的事件委托里）
+        * 这里只处理空关键词不提交
         * */
         (function () {
             var form = $('.fixed .fixed-search');
-            var input = form.find('input');
 
             if (!form.length) {
                 return;
             }
 
-            $('.fixed .search-btn').click(function (event) {
-                event.stopPropagation();
-                $('.fixed').toggleClass('open-search');
-
-                if ($('.fixed').hasClass('open-search')) {
-                    setTimeout(function () {
-                        input.trigger('focus');
-                    }, 50);
-                }
-            });
-
-            /* 空关键词不提交，避免跳到空的搜索结果页 */
             form.on('submit', function () {
-                return '' !== $.trim(input.val());
-            });
-
-            $(document).click(function (event) {
-                if (!$(event.target).closest('.fixed .fixed-search, .fixed .search-btn').length) {
-                    $('.fixed').removeClass('open-search');
-                }
+                return '' !== $.trim(form.find('input').val());
             });
         })();
 
