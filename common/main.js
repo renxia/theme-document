@@ -192,6 +192,17 @@ $(function ($) {
             location.href = location.origin + '/?s=';
         });
 
+        /*
+        * 右下角固定按钮：阅读进度（点击跳到评论区，没有评论容器就到底部）
+        * 按钮文字由上面的滚动监听实时更新，这里只加跳转
+        * */
+        $('.fixed #progress').click(function () {
+            var target = $('#comment');
+            var top = target.length ? target.offset().top - 20 : $(document).height();
+
+            $('html, body').animate({ scrollTop: top }, 400);
+        });
+
     })();
 
 

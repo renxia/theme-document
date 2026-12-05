@@ -78,7 +78,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<?php
 	}
 	?>
-    <!--  阅读进度  -->
-    <button id="progress" data-text="阅读进度">0%</button>
+    <!--  阅读进度：显示百分比，点击跳到评论区  -->
+    <button id="progress" data-text="跳到评论">0%</button>
 </div>
 
