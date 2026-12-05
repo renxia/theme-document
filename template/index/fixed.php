@@ -21,6 +21,12 @@ if ( ! defined( 'ABSPATH' ) ) {
     <!--  回到顶部  -->
     <button class="toTop" data-text="回到顶部"><i class="iconfont icon-you-copy-copy-copy"></i></button>
 
+    <!--  文章目录：只在页面里存在目录容器时显示（JS 判断）  -->
+    <button class="toCatalog" data-text="回到目录">目录</button>
+
+    <!--  明暗切换：与顶部阅读模式按钮状态同步，移动端也能用  -->
+    <button class="night-mode" data-text="夜间模式"><i class="iconfont icon-yueliang"></i></button>
+
 	<?php
 	if ( nicen_theme_config( 'document_switch_theme', false ) ) {
 		?>

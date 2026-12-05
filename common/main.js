@@ -71,6 +71,32 @@ $(function ($) {
             }
         });
 
+        /*
+        * 右下角固定按钮：明暗切换
+        * 与顶部 .read-mode 共用 toggleTheme()，图标由 toggleTheme 同步
+        * */
+        $('.fixed .night-mode').click(function () {
+            toggleTheme(!$('html').hasClass('dark'));
+        });
+
+        /*
+        * 右下角固定按钮：回到目录
+        * 只有页面里存在目录容器时才显示，兼容 githuber 的 TOC 与主题自己的目录
+        * */
+        (function () {
+            var btn = $('.fixed .toCatalog');
+            var toc = $('.post-toc-block, #md-post-toc-catalog, .catalog, #catalog').first();
+
+            if (!btn.length || !toc.length) {
+                return;
+            }
+
+            btn.addClass('show').click(function () {
+                var top = toc.offset() ? toc.offset().top - 20 : 0;
+                $('html, body').animate({ scrollTop: Math.max(top, 0) }, 300);
+            });
+        })();
+
     })();
 
 

@@ -148,6 +148,9 @@ TD.init();
 
 /*
  * 切换主题皮肤
+ *
+ * 顶部 header 的 .read-mode 与右下角固定按钮组的 .night-mode 共用同一状态，
+ * 图标与提示文案一起同步；不带 icon-yueliang 的按钮表示"当前是白天，点了变黑夜"。
  * */
 function toggleTheme(flag = true) {
   if (flag) {
@@ -155,20 +158,20 @@ function toggleTheme(flag = true) {
     $('html').addClass('dark').removeClass('personal');
     //标记暗黑模式
     localStorage.setItem('night', 1);
-    //改变图标
-    $(function () {
-      $('.read-mode i').removeClass('icon-baitian-qing').addClass('icon-yueliang');
-    });
   } else {
     //暗黑主题
     $('html').removeClass('dark').addClass('personal');
     //移除暗黑模式标记
     localStorage.removeItem('night');
-    //改变图标
-    $(function () {
-      $('.read-mode i').removeClass('icon-yueliang').addClass('icon-baitian-qing');
-    });
   }
+
+  //改变图标（顶部阅读模式按钮 + 右下角固定按钮）
+  $(function () {
+    $('.read-mode i, .fixed .night-mode i')
+      .removeClass('icon-baitian-qing icon-yueliang')
+      .addClass(flag ? 'icon-yueliang' : 'icon-baitian-qing');
+    $('.fixed .night-mode').attr('data-text', flag ? '日间模式' : '夜间模式');
+  });
 }
 
 /*
