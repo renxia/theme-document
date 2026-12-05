@@ -78,6 +78,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<?php
 	}
 	?>
+    <!--  搜索浮层：点「搜索」后在按钮左侧弹出，回车触发搜索  -->
+    <div class="fixed-search">
+        <input class="fixed-search-input" type="text" placeholder="输入关键词，回车搜索" aria-label="搜索站点"/>
+    </div>
+
     <!--  阅读进度：显示百分比，点击跳到评论区  -->
     <button id="progress" data-text="跳到评论">0%</button>
 </div>

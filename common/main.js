@@ -176,21 +176,51 @@ $(function ($) {
 
         /*
         * 右下角固定按钮：搜索
-        * 搜索框可见时滚到顶部并聚焦，否则跳到搜索页
+        * 点开后在按钮左侧弹出浮动输入框，回车触发搜索；点空白处收起
         * */
-        $('.fixed .search-btn').click(function () {
-            var input = $('#search');
+        (function () {
+            var box = $('.fixed .fixed-search');
+            var input = box.find('input');
 
-            if (input.length && input.is(':visible')) {
-                $('html, body').animate({ scrollTop: 0 }, 250);
-                setTimeout(function () {
-                    input.trigger('focus');
-                }, 300);
+            if (!box.length) {
                 return;
             }
 
-            location.href = location.origin + '/?s=';
-        });
+            var close = function () {
+                $('.fixed').removeClass('open-search');
+            };
+
+            $('.fixed .search-btn').click(function (event) {
+                event.stopPropagation();
+                $('.fixed').toggleClass('open-search');
+
+                if ($('.fixed').hasClass('open-search')) {
+                    setTimeout(function () {
+                        input.trigger('focus');
+                    }, 50);
+                }
+            });
+
+            input.on('keypress', function (event) {
+                if (13 !== event.keyCode) {
+                    return;
+                }
+
+                var keyword = $.trim($(this).val());
+
+                if (!keyword) {
+                    return;
+                }
+
+                location.href = location.origin + '/?s=' + encodeURIComponent(keyword);
+            });
+
+            $(document).click(function (event) {
+                if (!$(event.target).closest('.fixed .fixed-search, .fixed .search-btn').length) {
+                    close();
+                }
+            });
+        })();
 
         /*
         * 右下角固定按钮：阅读进度（点击跳到评论区，没有评论容器就到底部）
