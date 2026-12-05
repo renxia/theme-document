@@ -20,18 +20,11 @@ function nicen_theme_load_source() {
 	 * 文章页的推荐区在首屏之外，321 KB 的 swiper-bundle 交给
 	 * nicen_theme_swiper_lazy_loader() 等它进入视口再拉。
 	 * 首页的轮播首屏可见，保持同步加载。
+	 *
+	 * JS 部分写在 main 入队之后：wp_add_inline_script() 依赖已注册的 handle。
 	 * */
 	if ( is_active_sidebar( 'content_down' ) ) {
 		wp_enqueue_style( 'swiper-styles', $url . '/assets/theme/swiper-bundle.css', array(), filemtime( $root . '/assets/theme/swiper-bundle.css' ) );
-	}
-
-	if ( is_home() || is_front_page() ) {
-		wp_enqueue_script( 'swiper', $url . '/assets/theme/swiper-bundle.js', array(), filemtime( $root . '/assets/theme/swiper-bundle.js' ), false );
-	} elseif ( nicen_theme_has_swiper() ) {
-		wp_add_inline_script( 'main', nicen_theme_swiper_lazy_loader(
-			$url . '/assets/theme/swiper-bundle.js',
-			$url . '/common/inline/swiper.js'
-		), 'after' );
 	}
 
 
@@ -47,6 +40,20 @@ function nicen_theme_load_source() {
 	wp_enqueue_script( 'main-sub', $url . '/common/inline/main.js', array(), filemtime( $root . '/common/inline/main.js' ), false );
 
 	wp_enqueue_script( 'main', $url . '/common/main.js', array(), filemtime( $root . '/common/main.js' ), false );
+
+	/* 推荐区轮播的 JS：首页同步，其余页面按需 */
+	if ( is_home() || is_front_page() ) {
+		wp_enqueue_script( 'swiper', $url . '/assets/theme/swiper-bundle.js', array(), filemtime( $root . '/assets/theme/swiper-bundle.js' ), false );
+	} elseif ( nicen_theme_has_swiper() ) {
+		wp_add_inline_script(
+			'main',
+			nicen_theme_swiper_lazy_loader(
+				$url . '/assets/theme/swiper-bundle.js',
+				$url . '/common/inline/swiper.js'
+			),
+			'after'
+		);
+	}
 
 
 	/*主题的style.css*/
