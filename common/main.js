@@ -21,6 +21,22 @@ $(document).on('click', function (event) {
     if (!$(event.target).closest('.fixed .fixed-search, .fixed .search-btn').length) {
         $('.fixed').removeClass('open-search');
     }
+
+    if (!$(event.target).closest('.fixed #theme-color').length) {
+        $('.fixed #theme-color').removeClass('active');
+    }
+});
+/*
+ * 主题色调色板：触屏没有 hover，点一下 toggle 展开；选中色块后收起
+ * */
+$(document).on('click', '.fixed #theme-color', function (event) {
+    if ($(event.target).closest('.theme-color ul').length) {
+        $(this).removeClass('active');
+        return;
+    }
+
+    event.stopPropagation();
+    $(this).toggleClass('active');
 });
 /*
  * 正文字号：三档循环。用 zoom 缩放 .main-article —— 正文的子元素普遍写死 rem 字号，

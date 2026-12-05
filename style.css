@@ -2139,6 +2139,11 @@ html body .fixed #theme-color:hover .theme-color {
   padding: 0 0.2rem;
   width: 15.6rem;
 }
+/* 触屏点一下也能展开调色板（hover 不可用的设备） */
+html body .fixed #theme-color.active .theme-color {
+  padding: 0 0.2rem;
+  width: 15.6rem;
+}
 html body .fixed #theme-color .theme-color {
   display: flex;
   align-items: center;
@@ -2265,13 +2270,9 @@ html body .fixed .fixed-search input {
 html body .fixed .fixed-search input:focus {
   border-color: var(--theme-color);
 }
-/* 触屏没有 hover：主题色调色板展不开，隐藏这个失效入口。
-   用 (hover: none) 而不是宽度断点，窄窗口的桌面浏览器仍然保留它 */
-@media (hover: none) {
-  html body .fixed #theme-color {
-    display: none;
-  }
-}
+/* 触屏没有 hover：主题色调色板靠点击展开（见下方 #theme-color.active）。
+   不再隐藏按钮 —— 第一版用 @media (hover: none) 直接 display:none，
+   结果部分设备（含触屏笔记本、报告 hover:none 的浏览器）整个入口都消失了 */
 /* 手机：按钮再收一点，避免占掉半屏 */
 @media (max-width: 767px) {
   html body .fixed {
