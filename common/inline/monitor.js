@@ -353,12 +353,11 @@ $(function ($) {
                 return;
             }
             tdStorage.setItem(skey, true);
-            // 迁移到 admin-ajax.php：显式 action + nonce，后端做频控与校验
+            // 迁移到 admin-ajax.php：显式 action，后端做同源校验与频控
             $.post(window.nicenTheme.ajaxUrl, {
                 action: 'nicen_theme_counter',
                 type: dingType,          // 'nice' | 'bad'
-                post_id: Current,
-                nonce: window.nicenTheme.counterNonce
+                post_id: Current
             }).then((res) => {
                 $(`.post-${dingType} span`).text(res.count || parseInt(that.find('span').text()) + 1);
                 window.toast && toast(`感谢您的支持~`);

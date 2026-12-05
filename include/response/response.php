@@ -5,7 +5,9 @@
  * 本文件由 functions.php 在顶层 include，仅负责注册 AJAX 钩子，
  * 不再在每次请求时于文件作用域执行任何接口逻辑。
  *
- * 公开计数接口：wp_ajax_nopriv_* / wp_ajax_* + nonce + 频控
+ * 公开计数接口：wp_ajax_nopriv_* / wp_ajax_* + 同源校验 + 频控
+ *   （不使用渲染期 nonce：整页静态缓存会冻结页面里的 nonce，登录用户的
+ *     校验哈希含 uid 与 session token，拿缓存中的游客 nonce 必然失败）
  * 后台管理接口：wp_ajax_*（仅登录）+ manage_options 权限 + nonce
  */
 
@@ -36,6 +38,37 @@ function nicen_theme_valid_post( $id ) {
 
 
 /**
+ * 轻量同源校验：仅拦截跨站来源，防护力度不依赖页面渲染期的动态值，
+ * 因此在整页静态缓存下依然可用。浏览器隐私策略未携带来源时放行，
+ * 由频率控制兜底，避免误伤 Referer: no-referrer 的访客。
+ */
+function nicen_theme_same_origin() {
+	$source = '';
+	if ( ! empty( $_SERVER['HTTP_ORIGIN'] ) ) {
+		$source = wp_unslash( $_SERVER['HTTP_ORIGIN'] );
+	} elseif ( ! empty( $_SERVER['HTTP_REFERER'] ) ) {
+		$source = wp_unslash( $_SERVER['HTTP_REFERER'] );
+	}
+
+	if ( '' === $source ) {
+		return true;
+	}
+
+	$host = strtolower( (string) wp_parse_url( $source, PHP_URL_HOST ) );
+	if ( '' === $host ) {
+		return false;
+	}
+
+	$allowed = [ strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) ];
+	if ( ! empty( $_SERVER['HTTP_HOST'] ) ) {
+		$allowed[] = strtolower( strtok( wp_unslash( $_SERVER['HTTP_HOST'] ), ':' ) );
+	}
+
+	return in_array( $host, array_filter( $allowed ), true );
+}
+
+
+/**
  * 频率控制（防脚本刷量）。指纹由用户 ID/IP/UA 组合而成，
  * 不信任 X-Forwarded-For 等可伪造请求头；命中窗口内重复请求时跳过累加。
  */
@@ -61,8 +94,8 @@ function nicen_theme_counter_throttled( $type, $post_id, $ttl ) {
  */
 function nicen_theme_ajax_counter() {
 
-	// CSRF 防护：作用域专属 nonce（登录/未登录用户均可生成与校验）
-	if ( ! check_ajax_referer( 'nicen_theme_counter', 'nonce', false ) ) {
+	// CSRF 防护：同源校验（不依赖渲染期 nonce，兼容整页静态缓存）
+	if ( ! nicen_theme_same_origin() ) {
 		nicen_theme_json( [ 'code' => 0, 'errMsg' => '请求校验失败，请刷新页面' ], 403 );
 	}
 
