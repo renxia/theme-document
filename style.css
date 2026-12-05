@@ -2228,8 +2228,9 @@ html body .fixed .fixed-extra {
 html body .fixed.open .fixed-extra {
   display: flex;
 }
-/* 触屏没有 hover：主题色调色板展不开，隐藏这个失效入口 */
-@media (max-width: 1024px) {
+/* 触屏没有 hover：主题色调色板展不开，隐藏这个失效入口。
+   用 (hover: none) 而不是宽度断点，窄窗口的桌面浏览器仍然保留它 */
+@media (hover: none) {
   html body .fixed #theme-color {
     display: none;
   }
