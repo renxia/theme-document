@@ -2209,6 +2209,44 @@ html body .fixed .toCatalog {
 html body .fixed .toCatalog.show {
   display: flex;
 }
+/* 「更多」与扩展操作：默认收起，点击后展开，避免按钮列过长遮挡正文 */
+html body .fixed .more-toggle {
+  display: flex;
+}
+html body .fixed .more-toggle .iconfont {
+  transform: rotate(0);
+  font-size: 1rem;
+  transition: transform 0.2s;
+}
+html body .fixed.open .more-toggle .iconfont {
+  transform: rotate(180deg);
+}
+html body .fixed .fixed-extra {
+  display: none;
+  flex-direction: column;
+}
+html body .fixed.open .fixed-extra {
+  display: flex;
+}
+/* 触屏没有 hover：主题色调色板展不开，隐藏这个失效入口 */
+@media (max-width: 1024px) {
+  html body .fixed #theme-color {
+    display: none;
+  }
+}
+/* 手机：按钮再收一点，避免占掉半屏 */
+@media (max-width: 767px) {
+  html body .fixed {
+    bottom: 6vh;
+  }
+  html body .fixed button {
+    height: 1.6rem;
+    width: 1.5rem;
+    margin-top: 0.5vh;
+    font-size: 0.45rem;
+    padding-top: 0.1rem;
+  }
+}
 html body .index .main-main {
   /*搜索结果*/
   /*

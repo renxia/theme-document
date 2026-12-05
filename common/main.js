@@ -97,6 +97,93 @@ $(function ($) {
             });
         })();
 
+        /*
+        * 右下角固定按钮：更多（展开字号/分享/搜索）
+        * */
+        $('.fixed .more-toggle').click(function () {
+            $('.fixed').toggleClass('open');
+        });
+
+        /*
+        * 右下角固定按钮：正文字号（三档循环，记住选择）
+        * 只改 .main-article 的字号，不动 html 的 font-size，避免整体布局缩放
+        * */
+        (function () {
+            var btn = $('.fixed .fontsize');
+
+            if (!btn.length) {
+                return;
+            }
+
+            if (!$('.main-article').length) {
+                btn.hide(); // 列表页没有正文，用不上
+                return;
+            }
+
+            var sizes = [1, 1.12, 1.25];
+            var labels = ['A', 'A+', 'A++'];
+            var idx = parseInt(localStorage.getItem('td-article-font-size') || '0', 10);
+
+            if (isNaN(idx) || idx < 0 || idx >= sizes.length) {
+                idx = 0;
+            }
+
+            var apply = function () {
+                $('.main-article').css('font-size', sizes[idx] + 'em');
+                btn.text(labels[idx]);
+            };
+
+            apply();
+
+            btn.click(function () {
+                idx = (idx + 1) % sizes.length;
+                localStorage.setItem('td-article-font-size', String(idx));
+                apply();
+            });
+        })();
+
+        /*
+        * 右下角固定按钮：分享链接
+        * 移动端走系统分享，桌面复制到剪贴板
+        * */
+        $('.fixed .share').click(function () {
+            var url = location.href.split('#')[0];
+
+            if (navigator.share) {
+                navigator.share({ title: document.title, url: url }).catch(function () {});
+                return;
+            }
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(url).then(function () {
+                    window.toast && toast('链接已复制');
+                }).catch(function () {
+                    window.prompt('复制链接', url);
+                });
+                return;
+            }
+
+            window.prompt('复制链接', url);
+        });
+
+        /*
+        * 右下角固定按钮：搜索
+        * 搜索框可见时滚到顶部并聚焦，否则跳到搜索页
+        * */
+        $('.fixed .search-btn').click(function () {
+            var input = $('#search');
+
+            if (input.length && input.is(':visible')) {
+                $('html, body').animate({ scrollTop: 0 }, 250);
+                setTimeout(function () {
+                    input.trigger('focus');
+                }, 300);
+                return;
+            }
+
+            location.href = location.origin + '/?s=';
+        });
+
     })();
 
 

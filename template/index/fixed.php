@@ -28,6 +28,16 @@ if ( ! defined( 'ABSPATH' ) ) {
     <!--  图标表示「当前状态」（白天=晴天，夜间=月亮），与 .read-mode 的约定一致  -->
     <button class="night-mode" data-text="夜间模式"><i class="iconfont icon-baitian-qing"></i></button>
 
+    <!--  更多：展开下面的扩展操作，避免按钮列太长  -->
+    <button class="more-toggle" data-text="更多"><i class="iconfont icon-xiangxiazhankai1"></i></button>
+
+    <!--  扩展操作：默认收起，点「更多」展开  -->
+    <div class="fixed-extra">
+        <button class="fontsize" data-text="正文字号">A</button>
+        <button class="share" data-text="分享链接">分享</button>
+        <button class="search-btn" data-text="搜索">搜索</button>
+    </div>
+
 	<?php
 	if ( nicen_theme_config( 'document_switch_theme', false ) ) {
 		?>
