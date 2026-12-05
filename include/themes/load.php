@@ -66,15 +66,17 @@ function nicen_theme_load_source() {
 
 
 	/*
-	 * 是否显示文章目录
+	 * 文章页脚本
+	 *
+	 * monitor.js 里既有「左侧阅读目录」也有「点赞/点踩」的事件绑定，所以不能再用
+	 * document_single_show_catalog 决定是否加载——关掉目录（例如改由 Markdown 插件
+	 * 输出 TOC）后，点赞就没人绑事件了。没有目录 HTML 时相关选择器匹配不到，逻辑自然跳过。
+	 *
+	 * 推荐区的 swiper 初始化脚本由 nicen_theme_swiper_lazy_loader() 在 bundle 之后
+	 * 自行加载，这里不再单独 enqueue（否则 Swiper 未定义时会报错）。
 	 * */
 	if ( is_single() ) {
-		if ( nicen_theme_config( "document_single_show_catalog", false ) ) {
-			wp_enqueue_script( 'main-monitor', $url . '/common/inline/monitor.js', array(), filemtime( $root . '/common/inline/monitor.js' ), false );
-		}
-		if ( is_active_sidebar( 'content_down' ) ) {
-			wp_enqueue_script( 'page-swiper', $url . '/common/inline/swiper.js', array(), filemtime( $root . '/common/inline/swiper.js' ), false );
-		}
+		wp_enqueue_script( 'main-monitor', $url . '/common/inline/monitor.js', array(), filemtime( $root . '/common/inline/monitor.js' ), false );
 	}
 
 
