@@ -15,6 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * */
 include_once get_template_directory() . '/include/config.php'; //加载一些通用方法
 include_once get_template_directory() . '/include/functions/lzwme.php'; //加载一些通用方法
+include_once get_template_directory() . '/include/functions/assets.php'; //前端资源辅助（按需加载）
 include_once get_template_directory() . '/include/functions/common.php'; //加载一些通用方法
 include_once get_template_directory() . '/include/response/response.php'; //处理前端ajax请求
 include_once get_template_directory() . '/include/themes/theme.php'; //主题钩子

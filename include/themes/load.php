@@ -13,10 +13,25 @@ function nicen_theme_load_source() {
 	$root = get_template_directory(); //主题路径
 	$url  = get_cdn_uri();//主题url
 
-	/* 底部推荐区域 */
+	/*
+	 * 底部推荐区域
+	 *
+	 * CSS 同步加载（18 KB，避免推荐区布局跳动），JS 按需：
+	 * 文章页的推荐区在首屏之外，321 KB 的 swiper-bundle 交给
+	 * nicen_theme_swiper_lazy_loader() 等它进入视口再拉。
+	 * 首页的轮播首屏可见，保持同步加载。
+	 * */
 	if ( is_active_sidebar( 'content_down' ) ) {
-		wp_enqueue_script( 'swiper', $url . '/assets/theme/swiper-bundle.js', false );
-		wp_enqueue_style( 'swiper-styles', $url . '/assets/theme/swiper-bundle.css' );
+		wp_enqueue_style( 'swiper-styles', $url . '/assets/theme/swiper-bundle.css', array(), filemtime( $root . '/assets/theme/swiper-bundle.css' ) );
+	}
+
+	if ( is_home() || is_front_page() ) {
+		wp_enqueue_script( 'swiper', $url . '/assets/theme/swiper-bundle.js', array(), filemtime( $root . '/assets/theme/swiper-bundle.js' ), false );
+	} elseif ( nicen_theme_has_swiper() ) {
+		wp_add_inline_script( 'main', nicen_theme_swiper_lazy_loader(
+			$url . '/assets/theme/swiper-bundle.js',
+			$url . '/common/inline/swiper.js'
+		), 'after' );
 	}
 
 
@@ -78,7 +93,7 @@ function nicen_theme_load_source() {
 		 * 未设置时按开启处理（老站升级后行为不变）
 		 * */
 		if ( '0' !== (string) nicen_theme_config( 'document_enable_prism', false ) ) {
-			wp_enqueue_script( 'prism', $url . '/common/prism/prism.js', array(), filemtime( $root . '/common/prism/prism.js' ), false );
+			wp_enqueue_script( 'prism', $url . '/common/prism/prism.js', array(), filemtime( $root . '/common/prism/prism.js' ), array( 'strategy' => 'defer' ) );
 			wp_enqueue_style( 'prism', $url . '/common/prism/prism.css', array(), filemtime( $root . '/common/prism/prism.css' ) );
 			wp_enqueue_style( 'prism-dark', $url . '/common/prism/prism.dark.css', array(), filemtime( $root . '/common/prism/prism.dark.css' ) );
 		}
@@ -94,12 +109,10 @@ function nicen_theme_load_source() {
 	if ( is_home() ) {
 		wp_enqueue_style( 'swiper_self', $url . '/common/swiper/swiper.css', array(), filemtime( $root . '/common/swiper/swiper.css' ) );
 		wp_enqueue_script( 'swiper_self', $url . '/common/swiper/swiper.js', array(), filemtime( $root . '/common/swiper/swiper.js' ), true );
-		wp_enqueue_script( 'swiper', $url . '/assets/theme/swiper-bundle.js', false );
-		wp_enqueue_style( 'swiper-styles', $url . '/assets/theme/swiper-bundle.css' );
 		/*
 		 * 内联的js代码
 		 * */
-		wp_add_inline_script( "main", vsprintf( 'const DYNAMIC=%s;const IN_HOME=true;', [ nicen_theme_config( 'document_dynamic', false ) ] ), 'before' );
+		wp_add_inline_script( "main", 'const DYNAMIC=' . wp_json_encode( (string) nicen_theme_config( 'document_dynamic', false ) ) . ';const IN_HOME=true;', 'before' );
 
 	} else {
 		wp_add_inline_script( "main", 'const DYNAMIC=false;const IN_HOME=false;', 'before' );
@@ -115,11 +128,15 @@ function nicen_theme_load_source() {
 
 		/*
 		 * 内联的js
+		 *
+		 * _ts 用客户端时间：原来的 time() 让每个请求的 HTML 都不同，
+		 * 整页缓存/预渲染拿不到稳定的内容；view.js 只用它算停留时长。
 		 * */
-		wp_add_inline_script( "main-sub", preg_replace( '/\s/', '', vsprintf( '
-			window._ts = %d;
-			window.Current = "%s";'
-			, [ time(), get_the_ID() ] ) ), 'before' );
+		wp_add_inline_script(
+			'main-sub',
+			'window._ts=Math.floor(Date.now()/1000);window.Current=' . wp_json_encode( (string) get_the_ID() ) . ';',
+			'before'
+		);
 
 		/* 阅读数同步和提交 */
 		wp_enqueue_script( 'single-view', $url . '/common/inline/view.js', [ 'main-sub' ], filemtime( $root . '/common/inline/view.js' ), false );
@@ -130,20 +147,21 @@ function nicen_theme_load_source() {
 		/*
 		 * 内联的js代码
 		 * */
-		wp_add_inline_script( "main-index", vsprintf( 'const Auto_load_index=%s;const Auto_load_else=%s;', [
-			nicen_theme_config( 'document_paginate_auto_load_index', false ),
-			nicen_theme_config( 'document_paginate_auto_load_else', false )
-		] ), 'before' );
+		wp_add_inline_script( "main-index", 'const Auto_load_index=' . wp_json_encode( (string) nicen_theme_config( 'document_paginate_auto_load_index', false ) ) . ';const Auto_load_else=' . wp_json_encode( (string) nicen_theme_config( 'document_paginate_auto_load_else', false ) ) . ';', 'before' );
 
 	}
 
 	/*
 	 * 内联的js
+	 *
+	 * 用 wp_json_encode() 输出，不再用正则去空白压缩：
+	 * 原写法会把值里的空格一起删掉，配置一旦含空格就会坏。
 	 * */
-	wp_add_inline_script( "main-sub", preg_replace( '/\s/', '', vsprintf( '
-			window.ROOT = "%s";
-			window.HOME = "%s";'
-		, [ $url, home_url() ] ) ), 'before' );
+	wp_add_inline_script(
+		'main-sub',
+		'window.ROOT=' . wp_json_encode( $url ) . ';window.HOME=' . wp_json_encode( home_url() ) . ';',
+		'before'
+	);
 
 	/*
 	 * 内联的css
