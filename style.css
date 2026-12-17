@@ -427,6 +427,19 @@ p {
 /*
   弹性布局
 */
+/**
+  * 其他样式
+  */
+.hide {
+  display: none !important;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 /*正常的所有样式*/
 /*
   正常样式
@@ -453,6 +466,23 @@ html body {
   /*
     全局标题
   */
+  /*
+    顶部导航栏
+  */
+  /*请输入密码样式*/
+  /*
+    网页容器
+  */
+  /*
+    悬浮工具
+  */
+  /*
+    灯箱打开时会隐藏滚动条，固定工具条相对视口会右移
+    按实际滚动条宽度补偿，保持位置不变（--scrollbar-width 由 main.js 计算）
+  */
+  /*
+    首页容器
+   */
 }
 html body h1, html body h2, html body h3, html body h4 {
   font-weight: 550;
@@ -472,11 +502,6 @@ html body h3 {
 }
 html body h4 {
   font-size: var(--theme-fourth-level-title);
-}
-html body {
-  /*
-    顶部导航栏
-  */
 }
 html body .main-header {
   display: flex;
@@ -550,15 +575,13 @@ html body .main-header .right .menu {
   /*
     阅读模式图标
   */
+  /*
+    如果拥有子菜单
+  */
 }
 html body .main-header .right .menu .read-mode .iconfont {
   color: inherit;
   font-size: var(--theme-text);
-}
-html body .main-header .right .menu {
-  /*
-    如果拥有子菜单
-  */
 }
 html body .main-header .right .menu .menu-item-has-children > a {
   font-family: "iconfont" !important;
@@ -667,9 +690,6 @@ html body .main-header .right .menu-left .search-div .search:focus, html body .m
   box-shadow: 0 0 5px 2px var(--theme-color-20);
   border-color: var(--theme-color);
 }
-html body {
-  /*请输入密码样式*/
-}
 html body .password {
   width: 100%;
   height: 100vh;
@@ -726,11 +746,6 @@ html body .password p label input {
   height: 2rem;
   width: 100%;
 }
-html body {
-  /*
-    网页容器
-  */
-}
 html body .main-container {
   margin-top: calc(60px + 1rem);
   display: flex;
@@ -740,6 +755,9 @@ html body .main-container {
   overflow: hidden;
   /*
     右边侧边栏
+  */
+  /*
+    左边文章导航
   */
 }
 html body .main-container #fixed {
@@ -756,6 +774,9 @@ html body .main-container #fixed .main-right {
   flex-direction: column;
   /*
     近期文章
+  */
+  /*
+    作者信息
   */
 }
 html body .main-container #fixed .main-right .recent .ul li, html body .main-container #fixed .main-right .update .ul li {
@@ -810,11 +831,6 @@ html body .main-container #fixed .main-right .recent .ul li a .article .datetime
   font-size: var(--theme-text-more-mini-2);
   color: var(--theme-text-mini-color);
 }
-html body .main-container #fixed .main-right {
-  /*
-    作者信息
-  */
-}
 html body .main-container #fixed .main-right .author {
   background-color: var(--theme-front-main-color);
   padding: 0;
@@ -834,13 +850,15 @@ html body .main-container #fixed .main-right .author .author-beijin img {
 }
 html body .main-container #fixed .main-right .author .statistic {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  margin-top: 10px;
+  margin-top: 5px;
 }
 html body .main-container #fixed .main-right .author .statistic .item {
   display: flex;
   align-items: center;
   flex-direction: column;
+  margin-top: 5px;
   width: 33.3%;
 }
 html body .main-container #fixed .main-right .author .statistic .item .top {
@@ -849,7 +867,8 @@ html body .main-container #fixed .main-right .author .statistic .item .top {
 }
 html body .main-container #fixed .main-right .author .statistic .item .bottom {
   color: var(--theme-black-text);
-  font-size: 1.1rem;
+  font-weight: bold;
+  font-size: 0.8rem;
 }
 html body .main-container #fixed .main-right .author .offset {
   position: relative;
@@ -893,11 +912,6 @@ html body .main-container #fixed .main-right .author .offset .author-self {
   padding: 0.5rem;
   font-size: var(--theme-text-mini);
   color: var(--theme-text-secondary);
-}
-html body .main-container {
-  /*
-    左边文章导航
-  */
 }
 html body .main-container #space {
   display: flex;
@@ -1110,7 +1124,16 @@ html body .main-container #space #navigator .icp-beian {
   padding: 0.25rem 1rem 0.5rem 1rem;
   justify-content: center;
 }
-html body .main-container #space #navigator .icp-beian div {
+html body .main-container .post-ding {
+  display: flex;
+  width: 100%;
+  font-size: var(--theme-text-more-mini);
+  padding: 0.25rem 1rem 0.5rem 1rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+html body .main-container .post-ding .post-nice,
+html body .main-container .post-ding .post-bad {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1124,10 +1147,13 @@ html body .main-container #space #navigator .icp-beian div {
   border-radius: 50%;
   margin: 0 1rem;
 }
-html body .main-container #space #navigator .icp-beian div:active {
+html body .main-container .post-ding .post-nice:hover, html body .main-container .post-ding .post-nice:active,
+html body .main-container .post-ding .post-bad:hover,
+html body .main-container .post-ding .post-bad:active {
   background-color: var(--theme-color);
 }
-html body .main-container #space #navigator .icp-beian div .number {
+html body .main-container .post-ding .post-nice .number,
+html body .main-container .post-ding .post-bad .number {
   position: absolute;
   top: -0.5rem;
   right: -0.5rem;
@@ -1142,8 +1168,15 @@ html body .main-container #space #navigator .icp-beian div .number {
   background-color: var(--theme-code-bg);
   white-space: nowrap;
 }
-html body .main-container #space #navigator .icp-beian div img {
+html body .main-container .post-ding .post-nice img,
+html body .main-container .post-ding .post-bad img {
   width: 100%;
+}
+html body .main-container .post-ding .donate {
+  margin-left: 1rem;
+}
+html body .main-container .post-ding .donate button {
+  margin-top: 0 !important;
 }
 html body .main-container .div-info {
   padding: 0.1rem 1rem 1rem 1.1rem;
@@ -1153,15 +1186,18 @@ html body .main-container .div-info {
   background-color: var(--theme-front-main-color);
   font-size: var(--theme-secondary);
   color: var(--theme-text);
+  /*
+    评论小部件
+  */
 }
 html body .main-container .div-info * {
   color: inherit;
 }
-html body .main-container .div-info .ul {
+html body .main-container .div-info .ul, html body .main-container .div-info ul {
   white-space: nowrap;
   font-size: var(--theme-secondary);
 }
-html body .main-container .div-info .ul li {
+html body .main-container .div-info .ul li, html body .main-container .div-info ul li {
   white-space: nowrap;
   font-size: var(--theme-secondary);
 }
@@ -1174,6 +1210,15 @@ html body .main-container .div-info .ul {
   display: flex;
   list-style: none;
   flex-direction: column;
+}
+html body .main-container .div-info .widget_links ul li {
+  list-style: cjk-earthly-branch;
+}
+html body .main-container .div-info .widget_links ul li a {
+  text-decoration: none;
+}
+html body .main-container .div-info .widget_links ul li a:hover {
+  color: var(--theme-color);
 }
 html body .main-container .div-info .title, html body .main-container .div-info .comment-widget {
   width: 100%;
@@ -1198,11 +1243,6 @@ html body .main-container .div-info .title a .iconfont, html body .main-containe
   transform: rotate(-90deg);
   font-size: var(--theme-text-super-mini);
   margin-right: 3px;
-}
-html body .main-container .div-info {
-  /*
-    评论小部件
-  */
 }
 html body .main-container .div-info .comment-widget {
   display: flex;
@@ -1297,6 +1337,7 @@ html body .main-container .main-main {
   height: fit-content;
   margin: 0;
   margin-bottom: 1rem;
+  /* 文章推荐 */
 }
 html body .main-container .main-main .div-info {
   margin-bottom: 0;
@@ -1312,6 +1353,10 @@ html body .main-container .main-main .main-content {
   /*
     动态文章加载
   */
+  /*
+    动态效果
+   */
+  /*面包屑导航的样式*/
 }
 html body .main-container .main-main .main-content .dynamic {
   display: flex;
@@ -1354,11 +1399,6 @@ html body .main-container .main-main .main-content .dynamic ul.list .active-tab 
   color: var(--theme-color);
   border-bottom-color: var(--theme-color);
 }
-html body .main-container .main-main .main-content {
-  /*
-    动态效果
-   */
-}
 html body .main-container .main-main .main-content #dynamic {
   display: none;
   justify-content: center;
@@ -1375,9 +1415,6 @@ html body .main-container .main-main .main-content #dynamic .iconfont {
 }
 html body .main-container .main-main .main-content #dynamic .animate-rotate {
   animation-name: rotate;
-}
-html body .main-container .main-main .main-content {
-  /*面包屑导航的样式*/
 }
 html body .main-container .main-main .main-content .breadcrumb {
   border-bottom: 1px solid #e1e1e1;
@@ -1438,6 +1475,22 @@ html body .main-container .main-main .main-content .main-article {
     内层 strong 若被其它样式写死了文字色，就会把颜色"截断"，
     表现为编辑器里设了颜色、前台却不显示
     注意：不要加 span，否则会覆盖代码高亮（Prism 的 token 都是 span）
+  */
+  /*
+    页签区块（[tabs] 短代码）
+    不额外包裹卡片外框，只保留页签栏的分隔线，让切换的内容与正文连成一体
+  */
+  /*
+    操作流程 / 步骤条（[steps] 短代码）
+    纵向编号步骤：所有说明直接铺开，读者边看边操作，不需要点击
+    序号 + 连接线构成时间线，执行顺序一目了然
+  */
+  /*
+    相册（[album] 短代码）
+    一行展示多张图片，可左右滑动切换；点击图片打开灯箱
+  */
+  /*
+    限制文章的大小
   */
 }
 html body .main-container .main-main .main-content .main-article strong, html body .main-container .main-main .main-content .main-article b, html body .main-container .main-main .main-content .main-article em, html body .main-container .main-main .main-content .main-article i {
@@ -1554,16 +1607,14 @@ html body .main-container .main-main .main-content .main-article .error .content
 html body .main-container .main-main .main-content .main-article .error .title {
   color: var(--theme-error-title-color);
 }
-html body .main-container .main-main .main-content .main-article {
-  /*
-    页签区块（[tabs] 短代码）
-    不额外包裹卡片外框，只保留页签栏的分隔线，让切换的内容与正文连成一体
-  */
-}
 html body .main-container .main-main .main-content .main-article .theme-tabs {
   /* 页签区块整体与下方内容的间距 */
   margin: 0 0 1.2rem 0;
   /* 页签栏：一条细底边代替卡片边框 */
+  /* 单个页签 */
+  /* 内容区：不加背景与内边距，与正文保持同一版心 */
+  /* 尊重系统的“减少动态效果”设置 */
+  /* 手机端：收紧页签内边距，避免页签栏占掉过多宽度 */
 }
 html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-nav {
   display: flex;
@@ -1571,9 +1622,6 @@ html body .main-container .main-main .main-content .main-article .theme-tabs .th
   /* 页签栏与下方内容留出间距 */
   margin-bottom: 1rem;
   border-bottom: 1px solid var(--theme-tabs-border);
-}
-html body .main-container .main-main .main-content .main-article .theme-tabs {
-  /* 单个页签 */
 }
 html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-tab {
   position: relative;
@@ -1598,6 +1646,8 @@ html body .main-container .main-main .main-content .main-article .theme-tabs .th
   -webkit-tap-highlight-color: transparent;
   transition: color 0.2s ease;
   /* 第一个页签去掉左内边距，让文字与正文左边缘对齐 */
+  /* 当前选中的页签：主题色 + 2px 指示条 */
+  /* 第一个页签的指示条同样从最左侧开始，与正文对齐 */
 }
 html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-tab:first-child {
   padding-left: 0;
@@ -1608,9 +1658,6 @@ html body .main-container .main-main .main-content .main-article .theme-tabs .th
 html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-tab:focus-visible {
   outline: 1px solid var(--theme-color);
   outline-offset: -2px;
-}
-html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-tab {
-  /* 当前选中的页签：主题色 + 2px 指示条 */
 }
 html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-tab.is-active {
   color: var(--theme-color);
@@ -1626,34 +1673,23 @@ html body .main-container .main-main .main-content .main-article .theme-tabs .th
   border-radius: 2px;
   background-color: var(--theme-color);
 }
-html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-tab {
-  /* 第一个页签的指示条同样从最左侧开始，与正文对齐 */
-}
 html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-tab:first-child.is-active::after {
   left: 0;
-}
-html body .main-container .main-main .main-content .main-article .theme-tabs {
-  /* 内容区：不加背景与内边距，与正文保持同一版心 */
 }
 html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-body {
   padding: 0;
 }
 html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-panel {
   display: none;
+  /* 内容结尾不再保留多余间距 */
 }
 html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-panel.is-active {
   display: block;
   /* 切换时轻微淡入，避免内容生硬跳变 */
   animation: theme-tabs-fade 0.24s ease both;
 }
-html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-panel {
-  /* 内容结尾不再保留多余间距 */
-}
 html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-panel > :last-child {
   margin-bottom: 0;
-}
-html body .main-container .main-main .main-content .main-article .theme-tabs {
-  /* 尊重系统的“减少动态效果”设置 */
 }
 @media (prefers-reduced-motion: reduce) {
   html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-panel.is-active {
@@ -1670,9 +1706,6 @@ html body .main-container .main-main .main-content .main-article .theme-tabs {
     transform: translateY(0);
   }
 }
-html body .main-container .main-main .main-content .main-article .theme-tabs {
-  /* 手机端：收紧页签内边距，避免页签栏占掉过多宽度 */
-}
 @media (max-width: 480px) {
   html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-tab {
     padding: 0.38rem 0.7rem;
@@ -1688,16 +1721,19 @@ html body .main-container .main-main .main-content .main-article .theme-tabs {
     left: 0;
   }
 }
-html body .main-container .main-main .main-content .main-article {
-  /*
-    操作流程 / 步骤条（[steps] 短代码）
-    纵向编号步骤：所有说明直接铺开，读者边看边操作，不需要点击
-    序号 + 连接线构成时间线，执行顺序一目了然
-  */
-}
 html body .main-container .main-main .main-content .main-article .theme-steps {
   margin: 0 0 var(--theme-margin-bottom) 0;
   /* 重置正文 ol 的缩进与符号，步骤间距统一交给 gap 控制，li 本身不加 margin */
+  /* 单个步骤 */
+  /* 序号徽章 */
+  /* 标题与说明 */
+  /* 标题按钮：整行可点，右侧箭头指示展开状态 */
+  /* 展开箭头：展开时向上，收起时向下 */
+  /* 收起状态：箭头朝下，标题下方不留间距 */
+  /* 说明内容：grid 的 0fr / 1fr 过渡，无需 JS 测量高度 */
+  /* 收起时高度归零 */
+  /* 减弱动效偏好 */
+  /* 手机：收紧间距与徽章 */
 }
 html body .main-container .main-main .main-content .main-article .theme-steps .theme-steps-list {
   display: flex;
@@ -1706,9 +1742,6 @@ html body .main-container .main-main .main-content .main-article .theme-steps .t
   margin: 0;
   padding: 0;
   list-style: none;
-}
-html body .main-container .main-main .main-content .main-article .theme-steps {
-  /* 单个步骤 */
 }
 html body .main-container .main-main .main-content .main-article .theme-steps .theme-step {
   position: relative;
@@ -1728,9 +1761,6 @@ html body .main-container .main-main .main-content .main-article .theme-steps .t
   width: 1px;
   background-color: var(--theme-tabs-border);
 }
-html body .main-container .main-main .main-content .main-article .theme-steps {
-  /* 序号徽章 */
-}
 html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-index {
   display: inline-flex;
   align-items: center;
@@ -1746,15 +1776,9 @@ html body .main-container .main-main .main-content .main-article .theme-steps .t
   line-height: 1;
   color: var(--theme-color);
 }
-html body .main-container .main-main .main-content .main-article .theme-steps {
-  /* 标题与说明 */
-}
 html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-main {
   flex: 1;
   min-width: 0;
-}
-html body .main-container .main-main .main-content .main-article .theme-steps {
-  /* 标题按钮：整行可点，右侧箭头指示展开状态 */
 }
 html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-title {
   display: flex;
@@ -1792,9 +1816,6 @@ html body .main-container .main-main .main-content .main-article .theme-steps .t
   min-width: 0;
   word-break: break-word;
 }
-html body .main-container .main-main .main-content .main-article .theme-steps {
-  /* 展开箭头：展开时向上，收起时向下 */
-}
 html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-arrow {
   flex-shrink: 0;
   width: 0.42rem;
@@ -1805,17 +1826,11 @@ html body .main-container .main-main .main-content .main-article .theme-steps .t
   transform: rotate(-135deg) translate(-0.1rem, -0.1rem);
   transition: transform 0.2s ease;
 }
-html body .main-container .main-main .main-content .main-article .theme-steps {
-  /* 收起状态：箭头朝下，标题下方不留间距 */
-}
 html body .main-container .main-main .main-content .main-article .theme-steps .theme-step:not(.is-open) .theme-step-title {
   margin-bottom: 0;
 }
 html body .main-container .main-main .main-content .main-article .theme-steps .theme-step:not(.is-open) .theme-step-arrow {
   transform: rotate(45deg) translate(-0.1rem, -0.1rem);
-}
-html body .main-container .main-main .main-content .main-article .theme-steps {
-  /* 说明内容：grid 的 0fr / 1fr 过渡，无需 JS 测量高度 */
 }
 html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-content {
   display: grid;
@@ -1827,33 +1842,22 @@ html body .main-container .main-main .main-content .main-article .theme-steps .t
   overflow: hidden;
   min-height: 0;
   /* 说明内最后一段的底部间距去掉，由步骤间距统一控制 */
+  /* 说明里的列表不需要顶部间距，避免与上一段之间多出空白 */
 }
 html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-content .theme-step-content-inner > :last-child {
   margin-bottom: 0;
 }
-html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-content .theme-step-content-inner {
-  /* 说明里的列表不需要顶部间距，避免与上一段之间多出空白 */
-}
 html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-content .theme-step-content-inner ul, html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-content .theme-step-content-inner ol, html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-content .theme-step-content-inner dl {
   margin-top: 0;
 }
-html body .main-container .main-main .main-content .main-article .theme-steps {
-  /* 收起时高度归零 */
-}
 html body .main-container .main-main .main-content .main-article .theme-steps .theme-step:not(.is-open) .theme-step-content {
   grid-template-rows: 0fr;
-}
-html body .main-container .main-main .main-content .main-article .theme-steps {
-  /* 减弱动效偏好 */
 }
 @media (prefers-reduced-motion: reduce) {
   html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-content,
   html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-arrow {
     transition: none;
   }
-}
-html body .main-container .main-main .main-content .main-article .theme-steps {
-  /* 手机：收紧间距与徽章 */
 }
 @media (max-width: 480px) {
   html body .main-container .main-main .main-content .main-article .theme-steps .theme-steps-list {
@@ -1878,18 +1882,16 @@ html body .main-container .main-main .main-content .main-article .theme-steps {
     font-size: 0.95rem;
   }
 }
-html body .main-container .main-main .main-content .main-article {
-  /*
-    相册（[album] 短代码）
-    一行展示多张图片，可左右滑动切换；点击图片打开灯箱
-  */
-}
 html body .main-container .main-main .main-content .main-article .theme-album {
   position: relative;
   /* 左右留出按钮的位置，按钮贴在两侧但不会压住图片 */
   padding: 0 2.7rem;
   margin: 0 0 1.2rem 0;
   /* 轮播区域 */
+  /* 相册图片：完整显示，保持原始比例 */
+  /* 左右切换按钮：贴在图片两侧的留白区，不遮挡图片内容 */
+  /* 单图：高度随图片比例，完整显示，也不需要切换按钮 */
+  /* 手机：收紧两侧留白，按钮缩小 */
 }
 html body .main-container .main-main .main-content .main-article .theme-album .theme-album-swiper {
   border-radius: 0.6rem;
@@ -1903,9 +1905,6 @@ html body .main-container .main-main .main-content .main-article .theme-album .t
   overflow: hidden;
   border-radius: 0.5rem;
 }
-html body .main-container .main-main .main-content .main-article .theme-album {
-  /* 相册图片：完整显示，保持原始比例 */
-}
 html body .main-container .main-main .main-content .main-article .theme-album .theme-album-image {
   display: block;
   width: 100%;
@@ -1914,9 +1913,6 @@ html body .main-container .main-main .main-content .main-article .theme-album .t
   border-radius: 0.5rem;
   cursor: zoom-in;
 }
-html body .main-container .main-main .main-content .main-article .theme-album {
-  /* 左右切换按钮：贴在图片两侧的留白区，不遮挡图片内容 */
-}
 html body .main-container .main-main .main-content .main-article .theme-album .theme-album-nav {
   position: absolute;
   top: 0;
@@ -1924,6 +1920,7 @@ html body .main-container .main-main .main-content .main-article .theme-album .t
   bottom: 0;
   left: 0;
   pointer-events: none;
+  /* 滑到首尾时按钮不可用，弱化显示 */
 }
 html body .main-container .main-main .main-content .main-article .theme-album .theme-album-nav .swiper-button-prev,
 html body .main-container .main-main .main-content .main-article .theme-album .theme-album-nav .swiper-button-next {
@@ -1957,15 +1954,12 @@ html body .main-container .main-main .main-content .main-article .theme-album .t
 html body .main-container .main-main .main-content .main-article .theme-album .theme-album-nav .swiper-button-next {
   right: 0.35rem;
 }
-html body .main-container .main-main .main-content .main-article .theme-album .theme-album-nav {
-  /* 滑到首尾时按钮不可用，弱化显示 */
-}
 html body .main-container .main-main .main-content .main-article .theme-album .theme-album-nav .swiper-button-disabled {
   opacity: 0.35;
   pointer-events: none;
 }
-html body .main-container .main-main .main-content .main-article .theme-album {
-  /* 单图：高度随图片比例，完整显示，也不需要切换按钮 */
+html body .main-container .main-main .main-content .main-article .theme-album.is-single {
+  /* 单图不需要切换按钮 */
 }
 html body .main-container .main-main .main-content .main-article .theme-album.is-single .theme-album-swiper .swiper-slide {
   aspect-ratio: auto;
@@ -1974,14 +1968,8 @@ html body .main-container .main-main .main-content .main-article .theme-album.is
   height: auto;
   max-height: 36rem;
 }
-html body .main-container .main-main .main-content .main-article .theme-album.is-single {
-  /* 单图不需要切换按钮 */
-}
 html body .main-container .main-main .main-content .main-article .theme-album.is-single .theme-album-nav {
   display: none;
-}
-html body .main-container .main-main .main-content .main-article .theme-album {
-  /* 手机：收紧两侧留白，按钮缩小 */
 }
 @media (max-width: 480px) {
   html body .main-container .main-main .main-content .main-article .theme-album {
@@ -1996,11 +1984,6 @@ html body .main-container .main-main .main-content .main-article .theme-album {
   html body .main-container .main-main .main-content .main-article .theme-album .theme-album-nav .swiper-button-next::after {
     font-size: 0.6rem;
   }
-}
-html body .main-container .main-main .main-content .main-article {
-  /*
-    限制文章的大小
-  */
 }
 html body .main-container .main-main .main-content .main-article img {
   cursor: pointer;
@@ -2083,17 +2066,15 @@ html body .main-container .main-main .main-content footer .article-footer .label
 html body .main-container .main-main .main-content footer .article-footer .label ul li {
   display: inline;
   cursor: pointer;
+  white-space: nowrap;
+  border-radius: 2px;
+  margin: 0 3.5px;
+  padding: 2px 8px;
 }
 html body .main-container .main-main .main-content footer .article-footer .label ul li, html body .main-container .main-main .main-content footer .article-footer .label ul li * {
   color: var(--theme-label-color);
   font-size: var(--theme-text-more-mini);
   background-color: var(--theme-label-bg);
-}
-html body .main-container .main-main .main-content footer .article-footer .label ul li {
-  white-space: nowrap;
-  border-radius: 2px;
-  margin: 0 3.5px;
-  padding: 2px 8px;
 }
 html body .main-container .main-main .main-content footer .article-footer .label ul li:hover, html body .main-container .main-main .main-content footer .article-footer .label ul li:hover * {
   background-color: var(--theme-label-hover);
@@ -2436,9 +2417,6 @@ html body .main-container .main-main .div-info .comment_list li .comment-body .r
 html body .main-container .main-main .div-info .comment_list li .comment-body .reply:hover {
   color: var(--theme-text);
 }
-html body .main-container .main-main {
-  /* 文章推荐 */
-}
 html body .main-container .main-main .recommend {
   margin-bottom: 1rem;
   padding: 0;
@@ -2567,15 +2545,6 @@ html body .main-bottom * {
 html body .main-bottom .plain, html body .main-bottom a {
   color: inherit;
 }
-html body {
-  /*
-    悬浮工具
-  */
-  /*
-    灯箱打开时会隐藏滚动条，固定工具条相对视口会右移
-    按实际滚动条宽度补偿，保持位置不变（--scrollbar-width 由 main.js 计算）
-  */
-}
 html body.viewer-open .fixed {
   right: calc(0.5rem + var(--scrollbar-width, 0px));
 }
@@ -2662,13 +2631,14 @@ html body .fixed .toTop .iconfont {
   transform: rotate(0) !important;
   font-size: 1rem;
 }
-html body {
-  /*
-    首页容器
-   */
-}
 html body .index .main-main {
   /*搜索结果*/
+  /*
+    不显示分页
+  */
+  /*
+    如果有动态页面加载
+  */
 }
 html body .index .main-main .non-result {
   background-color: var(--theme-front-main-color);
@@ -2930,19 +2900,9 @@ html body .index .main-main .main-content .i-article .i-article-left {
   margin: 0 1.5rem 0 0;
   order: 1;
 }
-html body .index .main-main {
-  /*
-    不显示分页
-  */
-}
 html body .index .main-main .nopage .i-article:last-of-type {
   margin-bottom: 0.5rem;
   border-bottom: none;
-}
-html body .index .main-main {
-  /*
-    如果有动态页面加载
-  */
 }
 html body .index .main-main .hasDynamic {
   padding-top: 0;
@@ -3039,6 +2999,9 @@ html body .index .main-main .hasDynamic {
     padding: 0;
     width: 100%;
     height: unset;
+    /*
+      如果拥有子菜单
+    */
   }
   html body .main-header .right .menu .menu-item {
     width: 100%;
@@ -3057,11 +3020,6 @@ html body .index .main-main .hasDynamic {
   }
   html body .main-header .right .menu .menu-item span {
     font-size: 1rem;
-  }
-  html body .main-header .right .menu {
-    /*
-      如果拥有子菜单
-    */
   }
   html body .main-header .right .menu .menu-item-has-children > a:after {
     display: none;
@@ -3156,6 +3114,12 @@ html body .index .main-main .hasDynamic {
   html {
     min-width: unset;
   }
+  html body {
+    /*
+      如果有动态页面加载
+    */
+    /*评论区*/
+  }
   html body h1 {
     margin-top: 0.6rem;
     line-height: 1.5;
@@ -3189,15 +3153,13 @@ html body .index .main-main .hasDynamic {
   }
   html body .main-container .main-main .non-result {
     margin-top: 1rem;
+    /* 文章推荐 */
   }
   html body .main-container .main-main .non-result .in {
     font-size: var(--theme-header-size);
   }
   html body .main-container .main-main .non-result .in .belong {
     font-size: inherit;
-  }
-  html body .main-container .main-main .non-result {
-    /* 文章推荐 */
   }
   html body .main-container .main-main .non-result .recommend .list .swiper-slide {
     width: calc(50% - 12px);
@@ -3292,61 +3254,30 @@ html body .index .main-main .hasDynamic {
   html body .index .main-main .main-content .i-article .i-article-summary .i-article-info .category {
     display: none;
   }
-  html body {
-    /*
-      如果有动态页面加载
-    */
-  }
   html body .index .main-main .hasDynamic {
     padding-top: 0;
   }
   html body #author {
     display: none;
   }
-  html body {
-    /*评论区*/
-  }
   html body .main-container .main-main .div-info .comment-form .comment-form-main .comment-textarea .emoji-list {
     width: 80%;
   }
 }
-
-/*# sourceMappingURL=style.css.map */
-
-/* 本分支悬浮工具条变量（供搜索浮层对齐计算） */
-html body .fixed { --fixed-btn-height: 1.8rem; --fixed-btn-gap: 1vh; }
-
-/* ===== 本分支定制样式（上游 master 无此选择器，保留） ===== */
-
-
-/*
-  弹性布局
-*/
-/**
-  * 其他样式
-  */
-.hide {
-  display: none !important;
+/*本分支定制样式（历史只在 style.css 手改，集中在此避免重编译丢失）*/
+/* ==========================================================================
+ * 本分支定制样式（dev-lzw）
+ * 说明：这批规则历史上只手改在 style.css，未进 SCSS 源，重编译会丢失。
+ *       集中在此 partial，由 style.scss 在最后 import（覆盖层置于末尾）。
+ * ========================================================================== */
+/* 悬浮工具条尺寸变量（供搜索浮层对齐计算） */
+html body .fixed {
+  --fixed-btn-height: 1.8rem;
+  --fixed-btn-gap: 1vh;
 }
 
-
-.flex-center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-html body .main-container .post-ding {
-  display: flex;
-  width: 100%;
-  font-size: var(--theme-text-more-mini);
-  padding: 0.25rem 1rem 0.5rem 1rem;
-  justify-content: center;
-  margin-top: 1.5rem;
-}
-
-html body .main-container .post-ding .post-nice,
-html body .main-container .post-ding .post-bad {
+/* 备案角标 */
+html body .main-container #space #navigator .icp-beian div {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -3361,14 +3292,11 @@ html body .main-container .post-ding .post-bad {
   margin: 0 1rem;
 }
 
-html body .main-container .post-ding .post-nice:hover, html body .main-container .post-ding .post-nice:active,
-html body .main-container .post-ding .post-bad:hover,
-html body .main-container .post-ding .post-bad:active {
+html body .main-container #space #navigator .icp-beian div:active {
   background-color: var(--theme-color);
 }
 
-html body .main-container .post-ding .post-nice .number,
-html body .main-container .post-ding .post-bad .number {
+html body .main-container #space #navigator .icp-beian div .number {
   position: absolute;
   top: -0.5rem;
   right: -0.5rem;
@@ -3384,39 +3312,13 @@ html body .main-container .post-ding .post-bad .number {
   white-space: nowrap;
 }
 
-html body .main-container .post-ding .post-nice img,
-html body .main-container .post-ding .post-bad img {
+html body .main-container #space #navigator .icp-beian div img {
   width: 100%;
 }
 
-html body .main-container .post-ding .donate {
-  margin-left: 1rem;
-}
-
-html body .main-container .post-ding .donate button {
-  margin-top: 0 !important;
-}
-
-html body .main-container .div-info .ul, html body .main-container .div-info ul {
+html body .main-container .div-info .ul li {
   white-space: nowrap;
   font-size: var(--theme-secondary);
-}
-
-html body .main-container .div-info .ul li, html body .main-container .div-info ul li {
-  white-space: nowrap;
-  font-size: var(--theme-secondary);
-}
-
-html body .main-container .div-info .widget_links ul li {
-  list-style: cjk-earthly-branch;
-}
-
-html body .main-container .div-info .widget_links ul li a {
-  text-decoration: none;
-}
-
-html body .main-container .div-info .widget_links ul li a:hover {
-  color: var(--theme-color);
 }
 
 /* 触屏点一下也能展开调色板（hover 不可用的设备） */
@@ -3498,7 +3400,7 @@ html body .fixed .fixed-search input:focus {
   border-color: var(--theme-color);
 }
 
-/* 触屏没有 hover：主题色调色板靠点击展开（见下方 #theme-color.active）。
+/* 触屏没有 hover：主题色调色板靠点击展开（见上方 #theme-color.active）。
    不再隐藏按钮 —— 第一版用 @media (hover: none) 直接 display:none，
    结果部分设备（含触屏笔记本、报告 hover:none 的浏览器）整个入口都消失了 */
 /* 手机：按钮再收一点，避免占掉半屏 */
