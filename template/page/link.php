@@ -52,44 +52,42 @@ if (isset($_REQUEST['json'])) {
         header('Content-Type: application/json; charset=utf-8');
         header('X-Content-Type-Options: nosniff');
 
-        // CORS：仅在 ?cors 开关存在时放行，且只接受「相同主域名」的跨域来源。
-        // 取 eTLD+1 比较（含 com.cn 等二级公共后缀），不再使用通配 *。
-        if (isset($_GET['cors'])) {
-            header('Vary: Origin');
+        // CORS：只接受「相同主域名」的跨域来源。
+        // 取 eTLD+1 比较（含 com.cn 等二级公共后缀），不使用通配 *。
+        header('Vary: Origin');
 
-            $primary_domain = function ($host) {
-                $host = strtolower(trim((string) $host));
-                $host = preg_replace('/:\d+$/', '', $host); // 去端口
-                if ($host === '' || filter_var($host, FILTER_VALIDATE_IP)) {
-                    return $host; // IP / 空值原样返回，不参与主域比较
-                }
-                $parts = explode('.', $host);
-                $count = count($parts);
-                if ($count < 2) {
-                    return $host; // localhost 等单段主机名
-                }
-                // 二级公共后缀：主域取末三段（如 a.com.cn -> a.com.cn）
-                $suffix2 = array('com.cn', 'net.cn', 'org.cn', 'gov.cn', 'edu.cn', 'ac.cn',
-                                 'co.jp', 'co.uk', 'com.au', 'co.nz', 'com.hk', 'com.tw',
-                                 'co.kr', 'com.br', 'com.mx', 'co.in');
-                $tail2 = implode('.', array_slice($parts, -2));
-                return ($count >= 3 && in_array($tail2, $suffix2, true))
-                    ? implode('.', array_slice($parts, -3))
-                    : $tail2;
-            };
+        $primary_domain = function ($host) {
+            $host = strtolower(trim((string) $host));
+            $host = preg_replace('/:\d+$/', '', $host); // 去端口
+            if ($host === '' || filter_var($host, FILTER_VALIDATE_IP)) {
+                return $host; // IP / 空值原样返回，不参与主域比较
+            }
+            $parts = explode('.', $host);
+            $count = count($parts);
+            if ($count < 2) {
+                return $host; // localhost 等单段主机名
+            }
+            // 二级公共后缀：主域取末三段（如 a.com.cn -> a.com.cn）
+            $suffix2 = array('com.cn', 'net.cn', 'org.cn', 'gov.cn', 'edu.cn', 'ac.cn',
+                             'co.jp', 'co.uk', 'com.au', 'co.nz', 'com.hk', 'com.tw',
+                             'co.kr', 'com.br', 'com.mx', 'co.in');
+            $tail2 = implode('.', array_slice($parts, -2));
+            return ($count >= 3 && in_array($tail2, $suffix2, true))
+                ? implode('.', array_slice($parts, -3))
+                : $tail2;
+        };
 
-            // Origin 形如 scheme://host[:port]，禁路径与空白，防响应头注入
-            $origin = isset($_SERVER['HTTP_ORIGIN']) ? wp_unslash($_SERVER['HTTP_ORIGIN']) : '';
-            if ($origin !== '' && preg_match('#^https?://[^/\s]+$#i', $origin)) {
-                $origin_host = wp_parse_url($origin, PHP_URL_HOST);
-                $self_host = ! empty($_SERVER['HTTP_HOST'])
-                    ? wp_unslash($_SERVER['HTTP_HOST'])
-                    : wp_parse_url(home_url(), PHP_URL_HOST);
+        // Origin 形如 scheme://host[:port]，禁路径与空白，防响应头注入
+        $origin = isset($_SERVER['HTTP_ORIGIN']) ? wp_unslash($_SERVER['HTTP_ORIGIN']) : '';
+        if ($origin !== '' && preg_match('#^https?://[^/\s]+$#i', $origin)) {
+            $origin_host = wp_parse_url($origin, PHP_URL_HOST);
+            $self_host = ! empty($_SERVER['HTTP_HOST'])
+                ? wp_unslash($_SERVER['HTTP_HOST'])
+                : wp_parse_url(home_url(), PHP_URL_HOST);
 
-                if ($origin_host && $self_host
-                    && $primary_domain($origin_host) === $primary_domain($self_host)) {
-                    header('Access-Control-Allow-Origin: ' . $origin);
-                }
+            if ($origin_host && $self_host
+                && $primary_domain($origin_host) === $primary_domain($self_host)) {
+                header('Access-Control-Allow-Origin: ' . $origin);
             }
         }
 
