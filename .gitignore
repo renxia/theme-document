@@ -6,3 +6,7 @@ yarn.lock
 yarn-error.log
 package-lock.json
 pnpm-lock.yaml
+package.json
+/assets/extra/*.css
+*.css.map
+docs

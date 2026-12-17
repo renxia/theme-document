@@ -91,9 +91,9 @@ function nicen_theme_load_source() {
 		}
 	}
 	/*
-	 * 文章页面加载的资源
+	 * 文章和页面加载的资源
 	 * */
-	if ( is_single() ) {
+	if ( is_single() || is_page() ) {
 
 		wp_enqueue_script( 'viewerjs', $url . '/common/viewer/viewer.min.js', array(), filemtime( $root . '/common/viewer/viewer.min.js' ), false );
 
@@ -108,6 +108,24 @@ function nicen_theme_load_source() {
 		}
 
 		wp_enqueue_style( 'viewercss', $url . '/common/viewer/viewer.min.css', array(), filemtime( $root . '/common/viewer/viewer.min.css' ) );
+
+		/* 文章页签短代码（[tabs]）的切换逻辑 */
+		wp_enqueue_script( 'theme-tabs', $url . '/common/inline/tabs.js', array(), filemtime( $root . '/common/inline/tabs.js' ), false );
+
+		/* 文章操作流程步骤条（[steps]）的展开 / 收起逻辑 */
+		wp_enqueue_script( 'theme-steps', $url . '/common/inline/steps.js', array(), filemtime( $root . '/common/inline/steps.js' ), false );
+
+		/*
+		 * 相册短代码（[album]）依赖 Swiper
+		 * 只在文章内容确实包含相册时加载，避免全站引入轮播库
+		 * */
+		global $post;
+
+		if ( $post && has_shortcode( $post->post_content, 'album' ) ) {
+			wp_enqueue_style( 'album-swiper', $url . '/assets/theme/swiper-bundle.css', array(), filemtime( $root . '/assets/theme/swiper-bundle.css' ) );
+			wp_enqueue_script( 'album-swiper', $url . '/assets/theme/swiper-bundle.js', array(), filemtime( $root . '/assets/theme/swiper-bundle.js' ), true );
+			wp_enqueue_script( 'theme-album', $url . '/common/inline/album.js', array( 'album-swiper', 'viewerjs' ), filemtime( $root . '/common/inline/album.js' ), true );
+		}
 
 	}
 

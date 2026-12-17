@@ -1278,6 +1278,19 @@ html {
           }
 
           .main-article {
+            /*
+              正文里的行内标签统一继承父级颜色
+              编辑器给文字设置颜色时，颜色通常加在外层 span 上，
+              内层 strong 若被其它样式写死了文字色，就会把颜色"截断"，
+              表现为编辑器里设了颜色、前台却不显示
+              注意：不要加 span，否则会覆盖代码高亮（Prism 的 token 都是 span）
+            */
+            strong, b, em, i {
+              color: inherit;
+              /* 让编辑器设置的字号能穿过加粗标签，否则 strong 内的文字不跟随外层 span 的 font-size */
+              font-size: inherit;
+            }
+
             h2 {
               display: flex;
               justify-content: flex-start;
@@ -1310,10 +1323,16 @@ html {
             }
 
             ul, ol, dl {
+
               margin: 0;
               padding: 0;
               margin-bottom: var(--theme-margin-bottom);
               margin-left: 1.25rem;
+
+              /* 嵌套列表增加顶部间距，避免与父级列表项内容贴在一起 */
+              ul, ol, dl {
+                margin-top: var(--theme-margin-bottom);
+              }
             }
 
             ul li, ol li, dl li {
@@ -1408,6 +1427,456 @@ html {
 
               .title {
                 color: var(--theme-error-title-color);
+              }
+            }
+
+            /*
+              页签区块（[tabs] 短代码）
+              不额外包裹卡片外框，只保留页签栏的分隔线，让切换的内容与正文连成一体
+            */
+            .theme-tabs {
+              /* 页签区块整体与下方内容的间距 */
+              margin: 0 0 1.2rem 0;
+
+              /* 页签栏：一条细底边代替卡片边框 */
+              .theme-tabs-nav {
+                display: flex;
+                flex-wrap: wrap;
+                /* 页签栏与下方内容留出间距 */
+                margin-bottom: 1rem;
+                border-bottom: 1px solid var(--theme-tabs-border);
+              }
+
+              /* 单个页签 */
+              .theme-tabs-tab {
+                position: relative;
+                max-width: 100%;
+                /* 负外边距让选中指示条正好压住分隔线 */
+                margin-bottom: -1px;
+                padding: 0.4rem 0.9rem;
+                border: none;
+                background: none;
+                /* button 不继承字体与字号，显式继承后与正文完全一致 */
+                font-family: inherit;
+                font-size: inherit;
+                line-height: inherit;
+                /* 页签标题统一加粗，选中与否保持一致 */
+                font-weight: bold;
+                color: var(--theme-text-secondary);
+                /* 超长英文标题自动折行 */
+                word-break: break-word;
+                cursor: pointer;
+                /* 去掉 Safari / 移动端的默认按钮外观与点击高亮 */
+                -webkit-appearance: none;
+                -webkit-tap-highlight-color: transparent;
+                transition: color 0.2s ease;
+
+                /* 第一个页签去掉左内边距，让文字与正文左边缘对齐 */
+                &:first-child {
+                  padding-left: 0;
+                }
+
+                &:hover {
+                  color: var(--theme-color);
+                }
+
+                &:focus-visible {
+                  outline: 1px solid var(--theme-color);
+                  outline-offset: -2px;
+                }
+
+                /* 当前选中的页签：主题色 + 2px 指示条 */
+                &.is-active {
+                  color: var(--theme-color);
+                  font-weight: bold;
+
+                  &::after {
+                    content: "";
+                    position: absolute;
+                    left: 0.9rem;
+                    right: 0.9rem;
+                    bottom: 0;
+                    height: 2px;
+                    border-radius: 2px;
+                    background-color: var(--theme-color);
+                  }
+                }
+
+                /* 第一个页签的指示条同样从最左侧开始，与正文对齐 */
+                &:first-child.is-active::after {
+                  left: 0;
+                }
+              }
+
+              /* 内容区：不加背景与内边距，与正文保持同一版心 */
+              .theme-tabs-body {
+                padding: 0;
+              }
+
+              .theme-tabs-panel {
+                display: none;
+
+                &.is-active {
+                  display: block;
+                  /* 切换时轻微淡入，避免内容生硬跳变 */
+                  animation: theme-tabs-fade 0.24s ease both;
+                }
+
+                /* 内容结尾不再保留多余间距 */
+                > :last-child {
+                  margin-bottom: 0;
+                }
+              }
+
+              /* 尊重系统的“减少动态效果”设置 */
+              @media (prefers-reduced-motion: reduce) {
+                .theme-tabs-panel.is-active {
+                  animation: none;
+                }
+              }
+
+              @keyframes theme-tabs-fade {
+                from {
+                  opacity: 0;
+                  transform: translateY(2px);
+                }
+                to {
+                  opacity: 1;
+                  transform: translateY(0);
+                }
+              }
+
+              /* 手机端：收紧页签内边距，避免页签栏占掉过多宽度 */
+              @media (max-width: 480px) {
+                .theme-tabs-tab {
+                  padding: 0.38rem 0.7rem;
+
+                  &::after {
+                    left: 0.7rem;
+                    right: 0.7rem;
+                  }
+
+                  &:first-child {
+                    padding-left: 0;
+
+                    &.is-active::after {
+                      left: 0;
+                    }
+                  }
+                }
+              }
+            }
+
+            /*
+              操作流程 / 步骤条（[steps] 短代码）
+              纵向编号步骤：所有说明直接铺开，读者边看边操作，不需要点击
+              序号 + 连接线构成时间线，执行顺序一目了然
+            */
+            .theme-steps {
+              margin: 0 0 var(--theme-margin-bottom) 0;
+
+              /* 重置正文 ol 的缩进与符号，步骤间距统一交给 gap 控制，li 本身不加 margin */
+              .theme-steps-list {
+                display: flex;
+                flex-direction: column;
+                gap: 1.1rem;
+                margin: 0;
+                padding: 0;
+                list-style: none;
+              }
+
+              /* 单个步骤 */
+              .theme-step {
+                position: relative;
+                display: flex;
+                align-items: flex-start;
+                gap: 0.9rem;
+                /* 覆盖正文 li 的间距，步骤之间只靠上层 gap 留白 */
+                margin: 0;
+
+                /* 连接线：从当前序号下方连到下一个步骤 */
+                &:not(:last-child)::before {
+                  content: "";
+                  position: absolute;
+                  left: 0.8rem;
+                  top: 2rem;
+                  bottom: -1.1rem;
+                  width: 1px;
+                  background-color: var(--theme-tabs-border);
+                }
+              }
+
+              /* 序号徽章 */
+              .theme-step-index {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 1.6rem;
+                height: 1.6rem;
+                flex-shrink: 0;
+                border: 1px solid var(--theme-color);
+                border-radius: 50%;
+                background-color: var(--theme-front-main-color, transparent);
+                font-size: 0.75rem;
+                font-weight: bold;
+                line-height: 1;
+                color: var(--theme-color);
+              }
+
+              /* 标题与说明 */
+              .theme-step-main {
+                flex: 1;
+                min-width: 0;
+              }
+
+              /* 标题按钮：整行可点，右侧箭头指示展开状态 */
+              .theme-step-title {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                width: 100%;
+                /* 与序号徽章等高，让序号和标题上下居中对齐 */
+                min-height: 1.6rem;
+                margin-bottom: 1rem;
+                padding: 0;
+                border: none;
+                background: none;
+                /* button 不继承字体，显式继承后与正文一致 */
+                font-family: inherit;
+                font-size: inherit;
+                font-weight: bold;
+                line-height: 1.4;
+                text-align: left;
+                color: var(--theme-text-color);
+                cursor: pointer;
+                -webkit-appearance: none;
+                -webkit-tap-highlight-color: transparent;
+                transition: color 0.2s ease;
+
+                &:hover {
+                  color: var(--theme-color);
+                }
+
+                &:focus-visible {
+                  outline: 2px solid var(--theme-color);
+                  outline-offset: 2px;
+                  border-radius: 2px;
+                }
+              }
+
+              .theme-step-title-text {
+                flex: 1;
+                min-width: 0;
+                word-break: break-word;
+              }
+
+              /* 展开箭头：展开时向上，收起时向下 */
+              .theme-step-arrow {
+                flex-shrink: 0;
+                width: 0.42rem;
+                height: 0.42rem;
+                margin-right: 0.15rem;
+                border-right: 1.5px solid var(--theme-text-secondary);
+                border-bottom: 1.5px solid var(--theme-text-secondary);
+                transform: rotate(-135deg) translate(-0.1rem, -0.1rem);
+                transition: transform 0.2s ease;
+              }
+
+              /* 收起状态：箭头朝下，标题下方不留间距 */
+              .theme-step:not(.is-open) {
+                .theme-step-title {
+                  margin-bottom: 0;
+                }
+
+                .theme-step-arrow {
+                  transform: rotate(45deg) translate(-0.1rem, -0.1rem);
+                }
+              }
+
+              /* 说明内容：grid 的 0fr / 1fr 过渡，无需 JS 测量高度 */
+              .theme-step-content {
+                display: grid;
+                grid-template-rows: 1fr;
+                color: var(--theme-text-color);
+                transition: grid-template-rows 0.24s ease;
+
+                .theme-step-content-inner {
+                  overflow: hidden;
+                  min-height: 0;
+
+                  /* 说明内最后一段的底部间距去掉，由步骤间距统一控制 */
+                  > :last-child {
+                    margin-bottom: 0;
+                  }
+
+                  /* 说明里的列表不需要顶部间距，避免与上一段之间多出空白 */
+                  ul, ol, dl {
+                    margin-top: 0;
+                  }
+                }
+              }
+
+              /* 收起时高度归零 */
+              .theme-step:not(.is-open) .theme-step-content {
+                grid-template-rows: 0fr;
+              }
+
+              /* 减弱动效偏好 */
+              @media (prefers-reduced-motion: reduce) {
+                .theme-step-content,
+                .theme-step-arrow {
+                  transition: none;
+                }
+              }
+
+              /* 手机：收紧间距与徽章 */
+              @media (max-width: 480px) {
+                .theme-steps-list {
+                  gap: 0.95rem;
+                }
+
+                .theme-step {
+                  gap: 0.65rem;
+
+                  /* 徽章变 1.4rem，竖线同步移动到新的中心位置 */
+                  &:not(:last-child)::before {
+                    left: 0.7rem;
+                    top: 1.55rem;
+                    bottom: -0.95rem;
+                  }
+                }
+
+                .theme-step-index {
+                  width: 1.4rem;
+                  height: 1.4rem;
+                  font-size: 0.68rem;
+                }
+
+                .theme-step-title {
+                  min-height: 1.4rem;
+                  font-size: 0.95rem;
+                }
+              }
+            }
+
+            /*
+              相册（[album] 短代码）
+              一行展示多张图片，可左右滑动切换；点击图片打开灯箱
+            */
+            .theme-album {
+              position: relative;
+              /* 左右留出按钮的位置，按钮贴在两侧但不会压住图片 */
+              padding: 0 2.7rem;
+              margin: 0 0 1.2rem 0;
+
+              /* 轮播区域 */
+              .theme-album-swiper {
+                border-radius: 0.6rem;
+
+                /*
+                  统一可视区比例，保证一行内高度整齐
+                  图片本身用 contain 完整显示，不裁剪、不变形
+                */
+                .swiper-slide {
+                  aspect-ratio: 4 / 3;
+                  overflow: hidden;
+                  border-radius: 0.5rem;
+                }
+              }
+
+              /* 相册图片：完整显示，保持原始比例 */
+              .theme-album-image {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                border-radius: 0.5rem;
+                cursor: zoom-in;
+              }
+
+              /* 左右切换按钮：贴在图片两侧的留白区，不遮挡图片内容 */
+              .theme-album-nav {
+                position: absolute;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                left: 0;
+                pointer-events: none;
+
+                .swiper-button-prev,
+                .swiper-button-next {
+                  position: absolute;
+                  /* 水平方向垂直居中于图片 */
+                  top: 50%;
+                  margin: 0;
+                  transform: translateY(-50%);
+                  pointer-events: auto;
+                  width: 1.9rem;
+                  height: 1.9rem;
+                  border: 1px solid var(--theme-tabs-border);
+                  border-radius: 50%;
+                  background-color: transparent;
+                  color: var(--theme-text-secondary);
+                  transition: color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+
+                  &::after {
+                    font-size: 0.7rem;
+                    font-weight: bold;
+                  }
+
+                  &:hover {
+                    border-color: var(--theme-color);
+                    color: var(--theme-color);
+                  }
+                }
+
+                .swiper-button-prev {
+                  left: 0.35rem;
+                }
+
+                .swiper-button-next {
+                  right: 0.35rem;
+                }
+
+                /* 滑到首尾时按钮不可用，弱化显示 */
+                .swiper-button-disabled {
+                  opacity: 0.35;
+                  pointer-events: none;
+                }
+              }
+
+              /* 单图：高度随图片比例，完整显示，也不需要切换按钮 */
+              &.is-single {
+                .theme-album-swiper .swiper-slide {
+                  aspect-ratio: auto;
+                }
+
+                .theme-album-image {
+                  height: auto;
+                  max-height: 36rem;
+                }
+
+                /* 单图不需要切换按钮 */
+                .theme-album-nav {
+                  display: none;
+                }
+              }
+
+              /* 手机：收紧两侧留白，按钮缩小 */
+              @media (max-width: 480px) {
+                padding: 0 2.3rem;
+
+                .theme-album-nav {
+                  .swiper-button-prev,
+                  .swiper-button-next {
+                    width: 1.6rem;
+                    height: 1.6rem;
+
+                    &::after {
+                      font-size: 0.6rem;
+                    }
+                  }
+                }
               }
             }
 
@@ -2140,6 +2609,14 @@ html {
     /*
       悬浮工具
     */
+    /*
+      灯箱打开时会隐藏滚动条，固定工具条相对视口会右移
+      按实际滚动条宽度补偿，保持位置不变（--scrollbar-width 由 main.js 计算）
+    */
+    &.viewer-open .fixed {
+      right: calc(0.5rem + var(--scrollbar-width, 0px));
+    }
+
     .fixed {
       display: flex;
       flex-direction: column;

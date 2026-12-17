@@ -11,6 +11,13 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: Document
 Tags: 文档,自适应,主题切换,阅读进度跟随
 */
+/*
+@font-face {
+  font-family: 'webfont';
+  font-weight: 400;
+  src: url("./assets/font/jvCAx4yMYVNwLkPwjfDmG.woff2") format("woff2"), url("./assets/font/jvCAx4yMYVNwLkPwjfDmG.woff") format("woff");
+}
+*/
 /* 基于1920*938的窗口  */
 /*主题变量*/
 /*
@@ -47,6 +54,7 @@ Tags: 文档,自适应,主题切换,阅读进度跟随
   --theme-front-color: #fafbfc;
   --theme-header-color: var(--theme-color);
   --theme-header-border: #e1e1e1;
+  --theme-tabs-border: #e1e1e1;
   --theme-hover-bg: #444;
   --theme-hover-color: white;
   --theme-hover-shadow: rgba(0, 0, 0, 0.1);
@@ -144,6 +152,7 @@ Tags: 文档,自适应,主题切换,阅读进度跟随
   --theme-hover-shadow: rgba(223, 223, 223, 0.5);
   --theme-header-color: #141414;
   --theme-header-border: #141414;
+  --theme-tabs-border: rgba(255, 255, 255, 0.14);
   --theme-front-main-color: #2a2a2b;
   --theme-pre: rgba(255, 255, 255, 0.87);
   --theme-pre-code-bg: #141414;
@@ -169,7 +178,7 @@ Tags: 文档,自适应,主题切换,阅读进度跟随
 /*图标库*/
 @font-face {
   font-family: "iconfont"; /* Project id 3434890 */
-  src: url("data:application/x-font-woff2;charset=utf-8;base64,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") format("woff2");
+  src: url("data:application/x-font-woff2;charset=utf-8;base64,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") format("woff2"), url("//at.alicdn.com/t/c/font_3434890_s21rn5hk0qb.woff?t=1777012534528") format("woff"), url("//at.alicdn.com/t/c/font_3434890_s21rn5hk0qb.ttf?t=1777012534528") format("truetype");
 }
 .iconfont {
   font-family: "iconfont" !important;
@@ -177,6 +186,14 @@ Tags: 文档,自适应,主题切换,阅读进度跟随
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-quanping:before {
+  content: "\e633";
+}
+
+.icon-zitixiahuaxian:before {
+  content: "\ec85";
 }
 
 .icon-biaoqing:before {
@@ -410,19 +427,6 @@ p {
 /*
   弹性布局
 */
-/**
-  * 其他样式
-  */
-.hide {
-  display: none !important;
-}
-
-.flex-center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 /*正常的所有样式*/
 /*
   正常样式
@@ -449,19 +453,6 @@ html body {
   /*
     全局标题
   */
-  /*
-    顶部导航栏
-  */
-  /*请输入密码样式*/
-  /*
-    网页容器
-  */
-  /*
-    悬浮工具
-  */
-  /*
-    首页容器
-   */
 }
 html body h1, html body h2, html body h3, html body h4 {
   font-weight: 550;
@@ -481,6 +472,11 @@ html body h3 {
 }
 html body h4 {
   font-size: var(--theme-fourth-level-title);
+}
+html body {
+  /*
+    顶部导航栏
+  */
 }
 html body .main-header {
   display: flex;
@@ -554,13 +550,15 @@ html body .main-header .right .menu {
   /*
     阅读模式图标
   */
-  /*
-    如果拥有子菜单
-  */
 }
 html body .main-header .right .menu .read-mode .iconfont {
   color: inherit;
   font-size: var(--theme-text);
+}
+html body .main-header .right .menu {
+  /*
+    如果拥有子菜单
+  */
 }
 html body .main-header .right .menu .menu-item-has-children > a {
   font-family: "iconfont" !important;
@@ -669,6 +667,9 @@ html body .main-header .right .menu-left .search-div .search:focus, html body .m
   box-shadow: 0 0 5px 2px var(--theme-color-20);
   border-color: var(--theme-color);
 }
+html body {
+  /*请输入密码样式*/
+}
 html body .password {
   width: 100%;
   height: 100vh;
@@ -725,6 +726,11 @@ html body .password p label input {
   height: 2rem;
   width: 100%;
 }
+html body {
+  /*
+    网页容器
+  */
+}
 html body .main-container {
   margin-top: calc(60px + 1rem);
   display: flex;
@@ -734,9 +740,6 @@ html body .main-container {
   overflow: hidden;
   /*
     右边侧边栏
-  */
-  /*
-    左边文章导航
   */
 }
 html body .main-container #fixed {
@@ -753,9 +756,6 @@ html body .main-container #fixed .main-right {
   flex-direction: column;
   /*
     近期文章
-  */
-  /*
-    作者信息
   */
 }
 html body .main-container #fixed .main-right .recent .ul li, html body .main-container #fixed .main-right .update .ul li {
@@ -810,6 +810,11 @@ html body .main-container #fixed .main-right .recent .ul li a .article .datetime
   font-size: var(--theme-text-more-mini-2);
   color: var(--theme-text-mini-color);
 }
+html body .main-container #fixed .main-right {
+  /*
+    作者信息
+  */
+}
 html body .main-container #fixed .main-right .author {
   background-color: var(--theme-front-main-color);
   padding: 0;
@@ -829,15 +834,13 @@ html body .main-container #fixed .main-right .author .author-beijin img {
 }
 html body .main-container #fixed .main-right .author .statistic {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
-  margin-top: 5px;
+  margin-top: 10px;
 }
 html body .main-container #fixed .main-right .author .statistic .item {
   display: flex;
   align-items: center;
   flex-direction: column;
-  margin-top: 5px;
   width: 33.3%;
 }
 html body .main-container #fixed .main-right .author .statistic .item .top {
@@ -846,8 +849,7 @@ html body .main-container #fixed .main-right .author .statistic .item .top {
 }
 html body .main-container #fixed .main-right .author .statistic .item .bottom {
   color: var(--theme-black-text);
-  font-weight: bold;
-  font-size: 0.8rem;
+  font-size: 1.1rem;
 }
 html body .main-container #fixed .main-right .author .offset {
   position: relative;
@@ -891,6 +893,11 @@ html body .main-container #fixed .main-right .author .offset .author-self {
   padding: 0.5rem;
   font-size: var(--theme-text-mini);
   color: var(--theme-text-secondary);
+}
+html body .main-container {
+  /*
+    左边文章导航
+  */
 }
 html body .main-container #space {
   display: flex;
@@ -1103,16 +1110,7 @@ html body .main-container #space #navigator .icp-beian {
   padding: 0.25rem 1rem 0.5rem 1rem;
   justify-content: center;
 }
-html body .main-container .post-ding {
-  display: flex;
-  width: 100%;
-  font-size: var(--theme-text-more-mini);
-  padding: 0.25rem 1rem 0.5rem 1rem;
-  justify-content: center;
-  margin-top: 1.5rem;
-}
-html body .main-container .post-ding .post-nice,
-html body .main-container .post-ding .post-bad {
+html body .main-container #space #navigator .icp-beian div {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1126,13 +1124,10 @@ html body .main-container .post-ding .post-bad {
   border-radius: 50%;
   margin: 0 1rem;
 }
-html body .main-container .post-ding .post-nice:hover, html body .main-container .post-ding .post-nice:active,
-html body .main-container .post-ding .post-bad:hover,
-html body .main-container .post-ding .post-bad:active {
+html body .main-container #space #navigator .icp-beian div:active {
   background-color: var(--theme-color);
 }
-html body .main-container .post-ding .post-nice .number,
-html body .main-container .post-ding .post-bad .number {
+html body .main-container #space #navigator .icp-beian div .number {
   position: absolute;
   top: -0.5rem;
   right: -0.5rem;
@@ -1147,15 +1142,8 @@ html body .main-container .post-ding .post-bad .number {
   background-color: var(--theme-code-bg);
   white-space: nowrap;
 }
-html body .main-container .post-ding .post-nice img,
-html body .main-container .post-ding .post-bad img {
+html body .main-container #space #navigator .icp-beian div img {
   width: 100%;
-}
-html body .main-container .post-ding .donate {
-  margin-left: 1rem;
-}
-html body .main-container .post-ding .donate button {
-  margin-top: 0 !important;
 }
 html body .main-container .div-info {
   padding: 0.1rem 1rem 1rem 1.1rem;
@@ -1165,18 +1153,15 @@ html body .main-container .div-info {
   background-color: var(--theme-front-main-color);
   font-size: var(--theme-secondary);
   color: var(--theme-text);
-  /*
-    评论小部件
-  */
 }
 html body .main-container .div-info * {
   color: inherit;
 }
-html body .main-container .div-info .ul, html body .main-container .div-info ul {
+html body .main-container .div-info .ul {
   white-space: nowrap;
   font-size: var(--theme-secondary);
 }
-html body .main-container .div-info .ul li, html body .main-container .div-info ul li {
+html body .main-container .div-info .ul li {
   white-space: nowrap;
   font-size: var(--theme-secondary);
 }
@@ -1189,15 +1174,6 @@ html body .main-container .div-info .ul {
   display: flex;
   list-style: none;
   flex-direction: column;
-}
-html body .main-container .div-info .widget_links ul li {
-  list-style: cjk-earthly-branch;
-}
-html body .main-container .div-info .widget_links ul li a {
-  text-decoration: none;
-}
-html body .main-container .div-info .widget_links ul li a:hover {
-  color: var(--theme-color);
 }
 html body .main-container .div-info .title, html body .main-container .div-info .comment-widget {
   width: 100%;
@@ -1222,6 +1198,11 @@ html body .main-container .div-info .title a .iconfont, html body .main-containe
   transform: rotate(-90deg);
   font-size: var(--theme-text-super-mini);
   margin-right: 3px;
+}
+html body .main-container .div-info {
+  /*
+    评论小部件
+  */
 }
 html body .main-container .div-info .comment-widget {
   display: flex;
@@ -1316,7 +1297,6 @@ html body .main-container .main-main {
   height: fit-content;
   margin: 0;
   margin-bottom: 1rem;
-  /* 文章推荐 */
 }
 html body .main-container .main-main .div-info {
   margin-bottom: 0;
@@ -1332,10 +1312,6 @@ html body .main-container .main-main .main-content {
   /*
     动态文章加载
   */
-  /*
-    动态效果
-   */
-  /*面包屑导航的样式*/
 }
 html body .main-container .main-main .main-content .dynamic {
   display: flex;
@@ -1378,6 +1354,11 @@ html body .main-container .main-main .main-content .dynamic ul.list .active-tab 
   color: var(--theme-color);
   border-bottom-color: var(--theme-color);
 }
+html body .main-container .main-main .main-content {
+  /*
+    动态效果
+   */
+}
 html body .main-container .main-main .main-content #dynamic {
   display: none;
   justify-content: center;
@@ -1394,6 +1375,9 @@ html body .main-container .main-main .main-content #dynamic .iconfont {
 }
 html body .main-container .main-main .main-content #dynamic .animate-rotate {
   animation-name: rotate;
+}
+html body .main-container .main-main .main-content {
+  /*面包屑导航的样式*/
 }
 html body .main-container .main-main .main-content .breadcrumb {
   border-bottom: 1px solid #e1e1e1;
@@ -1449,8 +1433,17 @@ html body .main-container .main-main .main-content .article-info ul li:hover .ic
 }
 html body .main-container .main-main .main-content .main-article {
   /*
-    限制文章的大小
+    正文里的行内标签统一继承父级颜色
+    编辑器给文字设置颜色时，颜色通常加在外层 span 上，
+    内层 strong 若被其它样式写死了文字色，就会把颜色"截断"，
+    表现为编辑器里设了颜色、前台却不显示
+    注意：不要加 span，否则会覆盖代码高亮（Prism 的 token 都是 span）
   */
+}
+html body .main-container .main-main .main-content .main-article strong, html body .main-container .main-main .main-content .main-article b, html body .main-container .main-main .main-content .main-article em, html body .main-container .main-main .main-content .main-article i {
+  color: inherit;
+  /* 让编辑器设置的字号能穿过加粗标签，否则 strong 内的文字不跟随外层 span 的 font-size */
+  font-size: inherit;
 }
 html body .main-container .main-main .main-content .main-article h2 {
   display: flex;
@@ -1484,6 +1477,10 @@ html body .main-container .main-main .main-content .main-article ul, html body .
   padding: 0;
   margin-bottom: var(--theme-margin-bottom);
   margin-left: 1.25rem;
+  /* 嵌套列表增加顶部间距，避免与父级列表项内容贴在一起 */
+}
+html body .main-container .main-main .main-content .main-article ul ul, html body .main-container .main-main .main-content .main-article ul ol, html body .main-container .main-main .main-content .main-article ul dl, html body .main-container .main-main .main-content .main-article ol ul, html body .main-container .main-main .main-content .main-article ol ol, html body .main-container .main-main .main-content .main-article ol dl, html body .main-container .main-main .main-content .main-article dl ul, html body .main-container .main-main .main-content .main-article dl ol, html body .main-container .main-main .main-content .main-article dl dl {
+  margin-top: var(--theme-margin-bottom);
 }
 html body .main-container .main-main .main-content .main-article ul li, html body .main-container .main-main .main-content .main-article ol li, html body .main-container .main-main .main-content .main-article dl li {
   margin-top: 1px;
@@ -1556,6 +1553,454 @@ html body .main-container .main-main .main-content .main-article .error .content
 }
 html body .main-container .main-main .main-content .main-article .error .title {
   color: var(--theme-error-title-color);
+}
+html body .main-container .main-main .main-content .main-article {
+  /*
+    页签区块（[tabs] 短代码）
+    不额外包裹卡片外框，只保留页签栏的分隔线，让切换的内容与正文连成一体
+  */
+}
+html body .main-container .main-main .main-content .main-article .theme-tabs {
+  /* 页签区块整体与下方内容的间距 */
+  margin: 0 0 1.2rem 0;
+  /* 页签栏：一条细底边代替卡片边框 */
+}
+html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-nav {
+  display: flex;
+  flex-wrap: wrap;
+  /* 页签栏与下方内容留出间距 */
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--theme-tabs-border);
+}
+html body .main-container .main-main .main-content .main-article .theme-tabs {
+  /* 单个页签 */
+}
+html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-tab {
+  position: relative;
+  max-width: 100%;
+  /* 负外边距让选中指示条正好压住分隔线 */
+  margin-bottom: -1px;
+  padding: 0.4rem 0.9rem;
+  border: none;
+  background: none;
+  /* button 不继承字体与字号，显式继承后与正文完全一致 */
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  /* 页签标题统一加粗，选中与否保持一致 */
+  font-weight: bold;
+  color: var(--theme-text-secondary);
+  /* 超长英文标题自动折行 */
+  word-break: break-word;
+  cursor: pointer;
+  /* 去掉 Safari / 移动端的默认按钮外观与点击高亮 */
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s ease;
+  /* 第一个页签去掉左内边距，让文字与正文左边缘对齐 */
+}
+html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-tab:first-child {
+  padding-left: 0;
+}
+html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-tab:hover {
+  color: var(--theme-color);
+}
+html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-tab:focus-visible {
+  outline: 1px solid var(--theme-color);
+  outline-offset: -2px;
+}
+html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-tab {
+  /* 当前选中的页签：主题色 + 2px 指示条 */
+}
+html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-tab.is-active {
+  color: var(--theme-color);
+  font-weight: bold;
+}
+html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--theme-color);
+}
+html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-tab {
+  /* 第一个页签的指示条同样从最左侧开始，与正文对齐 */
+}
+html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-tab:first-child.is-active::after {
+  left: 0;
+}
+html body .main-container .main-main .main-content .main-article .theme-tabs {
+  /* 内容区：不加背景与内边距，与正文保持同一版心 */
+}
+html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-body {
+  padding: 0;
+}
+html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-panel {
+  display: none;
+}
+html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-panel.is-active {
+  display: block;
+  /* 切换时轻微淡入，避免内容生硬跳变 */
+  animation: theme-tabs-fade 0.24s ease both;
+}
+html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-panel {
+  /* 内容结尾不再保留多余间距 */
+}
+html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-panel > :last-child {
+  margin-bottom: 0;
+}
+html body .main-container .main-main .main-content .main-article .theme-tabs {
+  /* 尊重系统的“减少动态效果”设置 */
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-panel.is-active {
+    animation: none;
+  }
+}
+@keyframes theme-tabs-fade {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+html body .main-container .main-main .main-content .main-article .theme-tabs {
+  /* 手机端：收紧页签内边距，避免页签栏占掉过多宽度 */
+}
+@media (max-width: 480px) {
+  html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-tab {
+    padding: 0.38rem 0.7rem;
+  }
+  html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-tab::after {
+    left: 0.7rem;
+    right: 0.7rem;
+  }
+  html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-tab:first-child {
+    padding-left: 0;
+  }
+  html body .main-container .main-main .main-content .main-article .theme-tabs .theme-tabs-tab:first-child.is-active::after {
+    left: 0;
+  }
+}
+html body .main-container .main-main .main-content .main-article {
+  /*
+    操作流程 / 步骤条（[steps] 短代码）
+    纵向编号步骤：所有说明直接铺开，读者边看边操作，不需要点击
+    序号 + 连接线构成时间线，执行顺序一目了然
+  */
+}
+html body .main-container .main-main .main-content .main-article .theme-steps {
+  margin: 0 0 var(--theme-margin-bottom) 0;
+  /* 重置正文 ol 的缩进与符号，步骤间距统一交给 gap 控制，li 本身不加 margin */
+}
+html body .main-container .main-main .main-content .main-article .theme-steps .theme-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html body .main-container .main-main .main-content .main-article .theme-steps {
+  /* 单个步骤 */
+}
+html body .main-container .main-main .main-content .main-article .theme-steps .theme-step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  /* 覆盖正文 li 的间距，步骤之间只靠上层 gap 留白 */
+  margin: 0;
+  /* 连接线：从当前序号下方连到下一个步骤 */
+}
+html body .main-container .main-main .main-content .main-article .theme-steps .theme-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 0.8rem;
+  top: 2rem;
+  bottom: -1.1rem;
+  width: 1px;
+  background-color: var(--theme-tabs-border);
+}
+html body .main-container .main-main .main-content .main-article .theme-steps {
+  /* 序号徽章 */
+}
+html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  flex-shrink: 0;
+  border: 1px solid var(--theme-color);
+  border-radius: 50%;
+  background-color: var(--theme-front-main-color, transparent);
+  font-size: 0.75rem;
+  font-weight: bold;
+  line-height: 1;
+  color: var(--theme-color);
+}
+html body .main-container .main-main .main-content .main-article .theme-steps {
+  /* 标题与说明 */
+}
+html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-main {
+  flex: 1;
+  min-width: 0;
+}
+html body .main-container .main-main .main-content .main-article .theme-steps {
+  /* 标题按钮：整行可点，右侧箭头指示展开状态 */
+}
+html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  /* 与序号徽章等高，让序号和标题上下居中对齐 */
+  min-height: 1.6rem;
+  margin-bottom: 1rem;
+  padding: 0;
+  border: none;
+  background: none;
+  /* button 不继承字体，显式继承后与正文一致 */
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: bold;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--theme-text-color);
+  cursor: pointer;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s ease;
+}
+html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-title:hover {
+  color: var(--theme-color);
+}
+html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-title:focus-visible {
+  outline: 2px solid var(--theme-color);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-title-text {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+html body .main-container .main-main .main-content .main-article .theme-steps {
+  /* 展开箭头：展开时向上，收起时向下 */
+}
+html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-arrow {
+  flex-shrink: 0;
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-right: 0.15rem;
+  border-right: 1.5px solid var(--theme-text-secondary);
+  border-bottom: 1.5px solid var(--theme-text-secondary);
+  transform: rotate(-135deg) translate(-0.1rem, -0.1rem);
+  transition: transform 0.2s ease;
+}
+html body .main-container .main-main .main-content .main-article .theme-steps {
+  /* 收起状态：箭头朝下，标题下方不留间距 */
+}
+html body .main-container .main-main .main-content .main-article .theme-steps .theme-step:not(.is-open) .theme-step-title {
+  margin-bottom: 0;
+}
+html body .main-container .main-main .main-content .main-article .theme-steps .theme-step:not(.is-open) .theme-step-arrow {
+  transform: rotate(45deg) translate(-0.1rem, -0.1rem);
+}
+html body .main-container .main-main .main-content .main-article .theme-steps {
+  /* 说明内容：grid 的 0fr / 1fr 过渡，无需 JS 测量高度 */
+}
+html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-content {
+  display: grid;
+  grid-template-rows: 1fr;
+  color: var(--theme-text-color);
+  transition: grid-template-rows 0.24s ease;
+}
+html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-content .theme-step-content-inner {
+  overflow: hidden;
+  min-height: 0;
+  /* 说明内最后一段的底部间距去掉，由步骤间距统一控制 */
+}
+html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-content .theme-step-content-inner > :last-child {
+  margin-bottom: 0;
+}
+html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-content .theme-step-content-inner {
+  /* 说明里的列表不需要顶部间距，避免与上一段之间多出空白 */
+}
+html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-content .theme-step-content-inner ul, html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-content .theme-step-content-inner ol, html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-content .theme-step-content-inner dl {
+  margin-top: 0;
+}
+html body .main-container .main-main .main-content .main-article .theme-steps {
+  /* 收起时高度归零 */
+}
+html body .main-container .main-main .main-content .main-article .theme-steps .theme-step:not(.is-open) .theme-step-content {
+  grid-template-rows: 0fr;
+}
+html body .main-container .main-main .main-content .main-article .theme-steps {
+  /* 减弱动效偏好 */
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-content,
+  html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-arrow {
+    transition: none;
+  }
+}
+html body .main-container .main-main .main-content .main-article .theme-steps {
+  /* 手机：收紧间距与徽章 */
+}
+@media (max-width: 480px) {
+  html body .main-container .main-main .main-content .main-article .theme-steps .theme-steps-list {
+    gap: 0.95rem;
+  }
+  html body .main-container .main-main .main-content .main-article .theme-steps .theme-step {
+    gap: 0.65rem;
+    /* 徽章变 1.4rem，竖线同步移动到新的中心位置 */
+  }
+  html body .main-container .main-main .main-content .main-article .theme-steps .theme-step:not(:last-child)::before {
+    left: 0.7rem;
+    top: 1.55rem;
+    bottom: -0.95rem;
+  }
+  html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-index {
+    width: 1.4rem;
+    height: 1.4rem;
+    font-size: 0.68rem;
+  }
+  html body .main-container .main-main .main-content .main-article .theme-steps .theme-step-title {
+    min-height: 1.4rem;
+    font-size: 0.95rem;
+  }
+}
+html body .main-container .main-main .main-content .main-article {
+  /*
+    相册（[album] 短代码）
+    一行展示多张图片，可左右滑动切换；点击图片打开灯箱
+  */
+}
+html body .main-container .main-main .main-content .main-article .theme-album {
+  position: relative;
+  /* 左右留出按钮的位置，按钮贴在两侧但不会压住图片 */
+  padding: 0 2.7rem;
+  margin: 0 0 1.2rem 0;
+  /* 轮播区域 */
+}
+html body .main-container .main-main .main-content .main-article .theme-album .theme-album-swiper {
+  border-radius: 0.6rem;
+  /*
+    统一可视区比例，保证一行内高度整齐
+    图片本身用 contain 完整显示，不裁剪、不变形
+  */
+}
+html body .main-container .main-main .main-content .main-article .theme-album .theme-album-swiper .swiper-slide {
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+html body .main-container .main-main .main-content .main-article .theme-album {
+  /* 相册图片：完整显示，保持原始比例 */
+}
+html body .main-container .main-main .main-content .main-article .theme-album .theme-album-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0.5rem;
+  cursor: zoom-in;
+}
+html body .main-container .main-main .main-content .main-article .theme-album {
+  /* 左右切换按钮：贴在图片两侧的留白区，不遮挡图片内容 */
+}
+html body .main-container .main-main .main-content .main-article .theme-album .theme-album-nav {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+}
+html body .main-container .main-main .main-content .main-article .theme-album .theme-album-nav .swiper-button-prev,
+html body .main-container .main-main .main-content .main-article .theme-album .theme-album-nav .swiper-button-next {
+  position: absolute;
+  /* 水平方向垂直居中于图片 */
+  top: 50%;
+  margin: 0;
+  transform: translateY(-50%);
+  pointer-events: auto;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid var(--theme-tabs-border);
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--theme-text-secondary);
+  transition: color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+html body .main-container .main-main .main-content .main-article .theme-album .theme-album-nav .swiper-button-prev::after,
+html body .main-container .main-main .main-content .main-article .theme-album .theme-album-nav .swiper-button-next::after {
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+html body .main-container .main-main .main-content .main-article .theme-album .theme-album-nav .swiper-button-prev:hover,
+html body .main-container .main-main .main-content .main-article .theme-album .theme-album-nav .swiper-button-next:hover {
+  border-color: var(--theme-color);
+  color: var(--theme-color);
+}
+html body .main-container .main-main .main-content .main-article .theme-album .theme-album-nav .swiper-button-prev {
+  left: 0.35rem;
+}
+html body .main-container .main-main .main-content .main-article .theme-album .theme-album-nav .swiper-button-next {
+  right: 0.35rem;
+}
+html body .main-container .main-main .main-content .main-article .theme-album .theme-album-nav {
+  /* 滑到首尾时按钮不可用，弱化显示 */
+}
+html body .main-container .main-main .main-content .main-article .theme-album .theme-album-nav .swiper-button-disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+html body .main-container .main-main .main-content .main-article .theme-album {
+  /* 单图：高度随图片比例，完整显示，也不需要切换按钮 */
+}
+html body .main-container .main-main .main-content .main-article .theme-album.is-single .theme-album-swiper .swiper-slide {
+  aspect-ratio: auto;
+}
+html body .main-container .main-main .main-content .main-article .theme-album.is-single .theme-album-image {
+  height: auto;
+  max-height: 36rem;
+}
+html body .main-container .main-main .main-content .main-article .theme-album.is-single {
+  /* 单图不需要切换按钮 */
+}
+html body .main-container .main-main .main-content .main-article .theme-album.is-single .theme-album-nav {
+  display: none;
+}
+html body .main-container .main-main .main-content .main-article .theme-album {
+  /* 手机：收紧两侧留白，按钮缩小 */
+}
+@media (max-width: 480px) {
+  html body .main-container .main-main .main-content .main-article .theme-album {
+    padding: 0 2.3rem;
+  }
+  html body .main-container .main-main .main-content .main-article .theme-album .theme-album-nav .swiper-button-prev,
+  html body .main-container .main-main .main-content .main-article .theme-album .theme-album-nav .swiper-button-next {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+  html body .main-container .main-main .main-content .main-article .theme-album .theme-album-nav .swiper-button-prev::after,
+  html body .main-container .main-main .main-content .main-article .theme-album .theme-album-nav .swiper-button-next::after {
+    font-size: 0.6rem;
+  }
+}
+html body .main-container .main-main .main-content .main-article {
+  /*
+    限制文章的大小
+  */
 }
 html body .main-container .main-main .main-content .main-article img {
   cursor: pointer;
@@ -1638,15 +2083,17 @@ html body .main-container .main-main .main-content footer .article-footer .label
 html body .main-container .main-main .main-content footer .article-footer .label ul li {
   display: inline;
   cursor: pointer;
-  white-space: nowrap;
-  border-radius: 2px;
-  margin: 0 3.5px;
-  padding: 2px 8px;
 }
 html body .main-container .main-main .main-content footer .article-footer .label ul li, html body .main-container .main-main .main-content footer .article-footer .label ul li * {
   color: var(--theme-label-color);
   font-size: var(--theme-text-more-mini);
   background-color: var(--theme-label-bg);
+}
+html body .main-container .main-main .main-content footer .article-footer .label ul li {
+  white-space: nowrap;
+  border-radius: 2px;
+  margin: 0 3.5px;
+  padding: 2px 8px;
 }
 html body .main-container .main-main .main-content footer .article-footer .label ul li:hover, html body .main-container .main-main .main-content footer .article-footer .label ul li:hover * {
   background-color: var(--theme-label-hover);
@@ -1989,6 +2436,9 @@ html body .main-container .main-main .div-info .comment_list li .comment-body .r
 html body .main-container .main-main .div-info .comment_list li .comment-body .reply:hover {
   color: var(--theme-text);
 }
+html body .main-container .main-main {
+  /* 文章推荐 */
+}
 html body .main-container .main-main .recommend {
   margin-bottom: 1rem;
   padding: 0;
@@ -2117,6 +2567,18 @@ html body .main-bottom * {
 html body .main-bottom .plain, html body .main-bottom a {
   color: inherit;
 }
+html body {
+  /*
+    悬浮工具
+  */
+  /*
+    灯箱打开时会隐藏滚动条，固定工具条相对视口会右移
+    按实际滚动条宽度补偿，保持位置不变（--scrollbar-width 由 main.js 计算）
+  */
+}
+html body.viewer-open .fixed {
+  right: calc(0.5rem + var(--scrollbar-width, 0px));
+}
 html body .fixed {
   display: flex;
   flex-direction: column;
@@ -2124,9 +2586,6 @@ html body .fixed {
   z-index: 1000;
   right: 0.5rem;
   bottom: 10vh;
-  /* 按钮尺寸与间距抽成变量，供搜索浮层的垂直对齐计算使用 */
-  --fixed-btn-height: 1.8rem;
-  --fixed-btn-gap: 1vh;
 }
 html body .fixed #theme-color {
   position: relative;
@@ -2136,11 +2595,6 @@ html body .fixed #theme-color .iconfont {
   font-size: 1rem;
 }
 html body .fixed #theme-color:hover .theme-color {
-  padding: 0 0.2rem;
-  width: 15.6rem;
-}
-/* 触屏点一下也能展开调色板（hover 不可用的设备） */
-html body .fixed #theme-color.active .theme-color {
   padding: 0 0.2rem;
   width: 15.6rem;
 }
@@ -2208,94 +2662,13 @@ html body .fixed .toTop .iconfont {
   transform: rotate(0) !important;
   font-size: 1rem;
 }
-/* 「回到目录」默认隐藏，页面里有目录容器时由 JS 加上 .show */
-html body .fixed .toCatalog {
-  display: none;
-  letter-spacing: 0;
-  line-height: 1;
-}
-html body .fixed .toCatalog.show {
-  display: flex;
-}
-/* 「更多」与扩展操作：默认收起，点击后展开，避免按钮列过长遮挡正文 */
-html body .fixed .more-toggle {
-  display: flex !important;
-}
-html body .fixed .more-toggle .iconfont {
-  transform: rotate(0);
-  font-size: 1rem;
-  transition: transform 0.2s;
-}
-html body .fixed.open .more-toggle .iconfont {
-  transform: rotate(180deg);
-}
-html body .fixed .fixed-extra {
-  display: none !important;
-  flex-direction: column;
-}
-html body .fixed.open .fixed-extra {
-  display: flex !important;
-}
-/* 搜索浮层：点「搜索」后在按钮左侧弹出，绝对定位不参与按钮列布局。
-   用 GET 表单，回车即提交；没有提交按钮，回车就够了。
-   垂直位置与按钮列里的「搜索」按钮对齐：它上面只有「阅读进度」和「主题色」两个按钮 */
-html body .fixed .fixed-search {
-  display: none !important;
-  position: absolute;
-  right: calc(100% + 0.4rem);
-  bottom: calc(2 * (var(--fixed-btn-height) + var(--fixed-btn-gap)));
-  width: 13rem;
-  max-width: calc(100vw - 4rem);
-  padding: 0.25rem 0.3rem;
-  border-radius: 3px;
-  background-color: var(--theme-front-color);
-  box-shadow: 0 12px 32px var(--theme-hover-shadow), 0 2px 6px var(--theme-hover-shadow);
-}
-html body .fixed.open-search .fixed-search {
-  display: block !important;
-}
-html body .fixed .fixed-search input {
-  display: block;
-  width: 100%;
-  height: 1.6rem;
-  padding: 0 0.4rem;
-  box-sizing: border-box;
-  border: 1px solid var(--theme-hover-shadow);
-  border-radius: 3px;
-  outline: none;
-  font-size: 0.5rem;
-  color: inherit;
-  background-color: transparent;
-}
-html body .fixed .fixed-search input:focus {
-  border-color: var(--theme-color);
-}
-/* 触屏没有 hover：主题色调色板靠点击展开（见下方 #theme-color.active）。
-   不再隐藏按钮 —— 第一版用 @media (hover: none) 直接 display:none，
-   结果部分设备（含触屏笔记本、报告 hover:none 的浏览器）整个入口都消失了 */
-/* 手机：按钮再收一点，避免占掉半屏 */
-@media (max-width: 767px) {
-  html body .fixed {
-    bottom: 6vh;
-    --fixed-btn-height: 1.6rem;
-    --fixed-btn-gap: 0.5vh;
-  }
-  html body .fixed button {
-    height: 1.6rem;
-    width: 1.5rem;
-    margin-top: 0.5vh;
-    font-size: 0.45rem;
-    padding-top: 0.1rem;
-  }
+html body {
+  /*
+    首页容器
+   */
 }
 html body .index .main-main {
   /*搜索结果*/
-  /*
-    不显示分页
-  */
-  /*
-    如果有动态页面加载
-  */
 }
 html body .index .main-main .non-result {
   background-color: var(--theme-front-main-color);
@@ -2557,9 +2930,19 @@ html body .index .main-main .main-content .i-article .i-article-left {
   margin: 0 1.5rem 0 0;
   order: 1;
 }
+html body .index .main-main {
+  /*
+    不显示分页
+  */
+}
 html body .index .main-main .nopage .i-article:last-of-type {
   margin-bottom: 0.5rem;
   border-bottom: none;
+}
+html body .index .main-main {
+  /*
+    如果有动态页面加载
+  */
 }
 html body .index .main-main .hasDynamic {
   padding-top: 0;
@@ -2656,9 +3039,6 @@ html body .index .main-main .hasDynamic {
     padding: 0;
     width: 100%;
     height: unset;
-    /*
-      如果拥有子菜单
-    */
   }
   html body .main-header .right .menu .menu-item {
     width: 100%;
@@ -2677,6 +3057,11 @@ html body .index .main-main .hasDynamic {
   }
   html body .main-header .right .menu .menu-item span {
     font-size: 1rem;
+  }
+  html body .main-header .right .menu {
+    /*
+      如果拥有子菜单
+    */
   }
   html body .main-header .right .menu .menu-item-has-children > a:after {
     display: none;
@@ -2771,12 +3156,6 @@ html body .index .main-main .hasDynamic {
   html {
     min-width: unset;
   }
-  html body {
-    /*
-      如果有动态页面加载
-    */
-    /*评论区*/
-  }
   html body h1 {
     margin-top: 0.6rem;
     line-height: 1.5;
@@ -2810,13 +3189,15 @@ html body .index .main-main .hasDynamic {
   }
   html body .main-container .main-main .non-result {
     margin-top: 1rem;
-    /* 文章推荐 */
   }
   html body .main-container .main-main .non-result .in {
     font-size: var(--theme-header-size);
   }
   html body .main-container .main-main .non-result .in .belong {
     font-size: inherit;
+  }
+  html body .main-container .main-main .non-result {
+    /* 文章推荐 */
   }
   html body .main-container .main-main .non-result .recommend .list .swiper-slide {
     width: calc(50% - 12px);
@@ -2911,13 +3292,227 @@ html body .index .main-main .hasDynamic {
   html body .index .main-main .main-content .i-article .i-article-summary .i-article-info .category {
     display: none;
   }
+  html body {
+    /*
+      如果有动态页面加载
+    */
+  }
   html body .index .main-main .hasDynamic {
     padding-top: 0;
   }
   html body #author {
     display: none;
   }
+  html body {
+    /*评论区*/
+  }
   html body .main-container .main-main .div-info .comment-form .comment-form-main .comment-textarea .emoji-list {
     width: 80%;
+  }
+}
+
+/*# sourceMappingURL=style.css.map */
+
+/* 本分支悬浮工具条变量（供搜索浮层对齐计算） */
+html body .fixed { --fixed-btn-height: 1.8rem; --fixed-btn-gap: 1vh; }
+
+/* ===== 本分支定制样式（上游 master 无此选择器，保留） ===== */
+
+
+/*
+  弹性布局
+*/
+/**
+  * 其他样式
+  */
+.hide {
+  display: none !important;
+}
+
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+html body .main-container .post-ding {
+  display: flex;
+  width: 100%;
+  font-size: var(--theme-text-more-mini);
+  padding: 0.25rem 1rem 0.5rem 1rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+html body .main-container .post-ding .post-nice,
+html body .main-container .post-ding .post-bad {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.3rem;
+  cursor: pointer;
+  position: relative;
+  width: 2.5rem;
+  transition: all;
+  transition-duration: 0.3s;
+  border: 1px solid #e1e1e1;
+  border-radius: 50%;
+  margin: 0 1rem;
+}
+
+html body .main-container .post-ding .post-nice:hover, html body .main-container .post-ding .post-nice:active,
+html body .main-container .post-ding .post-bad:hover,
+html body .main-container .post-ding .post-bad:active {
+  background-color: var(--theme-color);
+}
+
+html body .main-container .post-ding .post-nice .number,
+html body .main-container .post-ding .post-bad .number {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  color: #2c3e50;
+  font-size: var(--theme-text-more-mini);
+  background-color: var(--theme-code-bg);
+  white-space: nowrap;
+}
+
+html body .main-container .post-ding .post-nice img,
+html body .main-container .post-ding .post-bad img {
+  width: 100%;
+}
+
+html body .main-container .post-ding .donate {
+  margin-left: 1rem;
+}
+
+html body .main-container .post-ding .donate button {
+  margin-top: 0 !important;
+}
+
+html body .main-container .div-info .ul, html body .main-container .div-info ul {
+  white-space: nowrap;
+  font-size: var(--theme-secondary);
+}
+
+html body .main-container .div-info .ul li, html body .main-container .div-info ul li {
+  white-space: nowrap;
+  font-size: var(--theme-secondary);
+}
+
+html body .main-container .div-info .widget_links ul li {
+  list-style: cjk-earthly-branch;
+}
+
+html body .main-container .div-info .widget_links ul li a {
+  text-decoration: none;
+}
+
+html body .main-container .div-info .widget_links ul li a:hover {
+  color: var(--theme-color);
+}
+
+/* 触屏点一下也能展开调色板（hover 不可用的设备） */
+html body .fixed #theme-color.active .theme-color {
+  padding: 0 0.2rem;
+  width: 15.6rem;
+}
+
+/* 「回到目录」默认隐藏，页面里有目录容器时由 JS 加上 .show */
+html body .fixed .toCatalog {
+  display: none;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+html body .fixed .toCatalog.show {
+  display: flex;
+}
+
+/* 「更多」与扩展操作：默认收起，点击后展开，避免按钮列过长遮挡正文 */
+html body .fixed .more-toggle {
+  display: flex !important;
+}
+
+html body .fixed .more-toggle .iconfont {
+  transform: rotate(0);
+  font-size: 1rem;
+  transition: transform 0.2s;
+}
+
+html body .fixed.open .more-toggle .iconfont {
+  transform: rotate(180deg);
+}
+
+html body .fixed .fixed-extra {
+  display: none !important;
+  flex-direction: column;
+}
+
+html body .fixed.open .fixed-extra {
+  display: flex !important;
+}
+
+/* 搜索浮层：点「搜索」后在按钮左侧弹出，绝对定位不参与按钮列布局。
+   用 GET 表单，回车即提交；没有提交按钮，回车就够了。
+   垂直位置与按钮列里的「搜索」按钮对齐：它上面只有「阅读进度」和「主题色」两个按钮 */
+html body .fixed .fixed-search {
+  display: none !important;
+  position: absolute;
+  right: calc(100% + 0.4rem);
+  bottom: calc(2 * (var(--fixed-btn-height) + var(--fixed-btn-gap)));
+  width: 13rem;
+  max-width: calc(100vw - 4rem);
+  padding: 0.25rem 0.3rem;
+  border-radius: 3px;
+  background-color: var(--theme-front-color);
+  box-shadow: 0 12px 32px var(--theme-hover-shadow), 0 2px 6px var(--theme-hover-shadow);
+}
+
+html body .fixed.open-search .fixed-search {
+  display: block !important;
+}
+
+html body .fixed .fixed-search input {
+  display: block;
+  width: 100%;
+  height: 1.6rem;
+  padding: 0 0.4rem;
+  box-sizing: border-box;
+  border: 1px solid var(--theme-hover-shadow);
+  border-radius: 3px;
+  outline: none;
+  font-size: 0.5rem;
+  color: inherit;
+  background-color: transparent;
+}
+
+html body .fixed .fixed-search input:focus {
+  border-color: var(--theme-color);
+}
+
+/* 触屏没有 hover：主题色调色板靠点击展开（见下方 #theme-color.active）。
+   不再隐藏按钮 —— 第一版用 @media (hover: none) 直接 display:none，
+   结果部分设备（含触屏笔记本、报告 hover:none 的浏览器）整个入口都消失了 */
+/* 手机：按钮再收一点，避免占掉半屏 */
+@media (max-width: 767px) {
+  html body .fixed {
+    bottom: 6vh;
+    --fixed-btn-height: 1.6rem;
+    --fixed-btn-gap: 0.5vh;
+  }
+  html body .fixed button {
+    height: 1.6rem;
+    width: 1.5rem;
+    margin-top: 0.5vh;
+    font-size: 0.45rem;
+    padding-top: 0.1rem;
   }
 }

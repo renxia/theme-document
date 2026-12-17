@@ -35,17 +35,23 @@ function nicen_theme_admin_init() {
             /*
              * 引入插件的js
              * */
-            $plugin_array['success']  = get_cdn_uri() . '/common/plugins/success.js';/*指定要加载的插件*/
-            $plugin_array['alert']    = get_cdn_uri() . '/common/plugins/alert.js';/*指定要加载的插件*/
-            $plugin_array['error']    = get_cdn_uri() . '/common/plugins/error.js';/*指定要加载的插件*/
-            $plugin_array['h1']       = get_cdn_uri() . '/common/plugins/h1.js';/*指定要加载的插件*/
-            $plugin_array['h2']       = get_cdn_uri() . '/common/plugins/h2.js';/*指定要加载的插件*/
-            $plugin_array['h3']       = get_cdn_uri() . '/common/plugins/h3.js';/*指定要加载的插件*/
-            $plugin_array['code']     = get_cdn_uri() . '/common/plugins/code.js';/*指定要加载的插件*/
-            $plugin_array['lightbox'] = get_cdn_uri() . '/common/plugins/lightbox.js';/*指定要加载的插件*/
-            $plugin_array['mark']     = get_cdn_uri() . '/common/plugins/mark.js';/*指定要加载的插件*/
-            $plugin_array['table']    = get_cdn_uri() . '/common/plugins/table.js';/*指定要加载的插件*/
-            $plugin_array['u']        = get_cdn_uri() . '/common/plugins/u.js';/*指定要加载的插件*/
+            $cdn = get_cdn_uri();
+            $plugin_array['success']  = $cdn . '/common/plugins/success.js';/*指定要加载的插件*/
+            $plugin_array['alert']    = $cdn . '/common/plugins/alert.js';/*指定要加载的插件*/
+            $plugin_array['error']    = $cdn . '/common/plugins/error.js';/*指定要加载的插件*/
+            $plugin_array['h1']       = $cdn . '/common/plugins/h1.js';/*指定要加载的插件*/
+            $plugin_array['h2']       = $cdn . '/common/plugins/h2.js';/*指定要加载的插件*/
+            $plugin_array['h3']       = $cdn . '/common/plugins/h3.js';/*指定要加载的插件*/
+            $plugin_array['code']     = $cdn . '/common/plugins/code.js';/*指定要加载的插件*/
+            $plugin_array['lightbox'] = $cdn . '/common/plugins/lightbox.js';/*指定要加载的插件*/
+            $plugin_array['mark']     = $cdn . '/common/plugins/mark.js';/*指定要加载的插件*/
+            $plugin_array['table']    = $cdn . '/common/plugins/table.js';/*指定要加载的插件*/
+            $plugin_array['tabs']     = $cdn . '/common/plugins/tabs.js?ver=' . filemtime( get_template_directory() . '/common/plugins/tabs.js' );/*指定要加载的插件*/
+            $plugin_array['steps']    = $cdn . '/common/plugins/steps.js?ver=' . filemtime( get_template_directory() . '/common/plugins/steps.js' );/*指定要加载的插件*/
+            $plugin_array['album']    = $cdn . '/common/plugins/album.js?ver=' . filemtime( get_template_directory() . '/common/plugins/album.js' );/*指定要加载的插件*/
+            $plugin_array['fontsize'] = $cdn . '/common/plugins/font-size.js?ver=' . filemtime( get_template_directory() . '/common/plugins/font-size.js' );/*指定要加载的插件*/
+            $plugin_array['fontbold'] = $cdn . '/common/plugins/bold.js?ver=' . filemtime( get_template_directory() . '/common/plugins/bold.js' );/*指定要加载的插件*/
+            $plugin_array['u']        = $cdn . '/common/plugins/u.js';/*指定要加载的插件*/
 
 
             return $plugin_array;
@@ -64,6 +70,12 @@ function nicen_theme_admin_init() {
             $buttons[] = 'code';
             $buttons[] = 'lightbox';
             $buttons[] = 'mark';
+            $buttons[] = 'fontbold';
+            $buttons[] = 'fontincrease';
+            $buttons[] = 'fontdecrease';
+            $buttons[] = 'tabs';
+            $buttons[] = 'steps';
+            $buttons[] = 'album';
             $buttons[] = 'table';
 
             return $buttons;
@@ -85,4 +97,23 @@ function nicen_theme_admin_init() {
  * 引入插件->wp注册插件->js加载插件
  * */
 add_action( 'admin_init', 'nicen_theme_admin_init' );//启用经典编辑器，加载编辑器插件
+
+
+/*
+ * 编辑器插件的样式（插入页签弹窗）
+ * 只在文章 / 页面编辑页加载，避免影响其它后台页面
+ * */
+function nicen_theme_editor_plugin_style( $hook ) {
+
+	if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
+		return;
+	}
+
+	$root = get_template_directory();
+	$url  = get_template_directory_uri();
+
+	wp_enqueue_style( 'theme-editor-plugins', $url . '/common/plugins/tabs.css', array(), filemtime( $root . '/common/plugins/tabs.css' ) );
+}
+
+add_action( 'admin_enqueue_scripts', 'nicen_theme_editor_plugin_style' );
 

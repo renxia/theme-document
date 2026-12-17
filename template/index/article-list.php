@@ -33,8 +33,9 @@ if ( nicen_theme_config( 'document_thumbnail_position', false ) == "right" ) {
 		<?php
 		/*
 		 * 文章过滤，搜素和首页不显示指定的不显示的标签和目录
+		 * 密码保护的加密文章同样不显示
 		 * */
-		if ( ! canShow() ) {
+		if ( ! canShow() || post_password_required() ) {
 			continue;
 		}
 		?>
@@ -75,7 +76,7 @@ if ( nicen_theme_config( 'document_thumbnail_position', false ) == "right" ) {
                                     title=" <?php echo esc_attr( $author ); ?>"> <?php echo esc_html( $author ); ?></a></li>
 
                         <li>
-                            <i class="iconfont icon-shijian"></i><?php echo nicen_theme_timeToString( get_the_time( "Y-m-d H:i:s" ) ); ?>
+                            <i class="iconfont icon-shijian"></i><?php echo nicen_theme_timeToString( get_post_time( 'U', true ) ); ?>
                         </li>
                         <li>
                             <i class="iconfont icon-icon-test"></i><?php echo nicen_theme_getPostViews( get_the_ID() ); ?>
